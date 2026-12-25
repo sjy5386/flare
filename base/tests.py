@@ -4,7 +4,8 @@ import tempfile
 from types import ModuleType
 from unittest import mock
 
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
+from django.urls import reverse
 
 import base.newrelic as newrelic_bootstrap
 
@@ -131,3 +132,23 @@ class InitializeNewRelicTests(SimpleTestCase):
         self.assertTrue(newrelic_bootstrap.initialize_newrelic())
         self.assertEqual(os.environ['NEW_RELIC_APP_NAME'], 'Acme API')
         agent.initialize.assert_called_once()
+
+
+class LanguageTests(TestCase):
+    def test_follows_browser_language(self):
+        response = self.client.get(reverse('index'), headers={'accept-language': 'ko-KR,ko;q=0.9,en;q=0.8'})
+        self.assertContains(response, '<html lang="ko-kr">')
+        self.assertContains(response, '무료 서브도메인과 단축 URL')
+
+    def test_defaults_to_english(self):
+        response = self.client.get(reverse('index'), headers={'accept-language': 'fr'})
+        self.assertContains(response, '<html lang="en-us">')
+        self.assertContains(response, 'Free subdomains and short URLs')
+
+    def test_chosen_language_overrides_browser_language(self):
+        response = self.client.post(reverse('set_language'), {
+            'language': 'en-us', 'next': reverse('login'),
+        }, headers={'accept-language': 'ko'})
+        self.assertRedirects(response, reverse('login'))
+        response = self.client.get(reverse('login'), headers={'accept-language': 'ko'})
+        self.assertContains(response, 'Lost password?')

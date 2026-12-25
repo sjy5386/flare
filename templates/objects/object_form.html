@@ -1,10 +1,22 @@
 {% extends 'common/base.html' %}
-{% load django_bootstrap5 %}
+{% load django_bootstrap5 i18n %}
 {% block content %}
-    <h3>{{ title }}</h3>
-    <form method="post">
-        {% csrf_token %}
-        {% bootstrap_form form %}
-        {% bootstrap_button button_type="submit" content="Submit" %}
-    </form>
+    <div class="form-page">
+        <div class="page-head">
+            <div>
+                <h1>{{ title }}</h1>
+                {% if description %}<p>{{ description }}</p>{% endif %}
+            </div>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            {% bootstrap_form form %}
+            <div class="actions mt-4">
+                <button class="btn btn-primary" type="submit">{{ submit|default:_('Save') }}</button>
+                {% if user.is_authenticated and request.resolver_match.app_name != 'reports' %}
+                    <a class="btn btn-quiet" href="..">{% translate 'Cancel' %}</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
 {% endblock %}

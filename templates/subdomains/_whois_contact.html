@@ -1,0 +1,28 @@
+{% load i18n %}
+<section class="section">
+    <h2>{{ heading }}</h2>
+    <dl class="facts">
+        <dt>{% translate 'Name' %}</dt>
+        <dd>{{ contact.name|default:'—' }}</dd>
+        <dt>{% translate 'Organization' %}</dt>
+        <dd>{{ contact.organization|default:'—' }}</dd>
+        <dt>{% translate 'Street' %}</dt>
+        <dd>{{ contact.street|default:'—' }}</dd>
+        <dt>{% translate 'City' %}</dt>
+        <dd>{{ contact.city|default:'—' }}</dd>
+        <dt>{% translate 'State/Province' %}</dt>
+        <dd>{{ contact.state_province|default:'—' }}</dd>
+        <dt>{% translate 'Postal code' %}</dt>
+        <dd>{{ contact.postal_code|default:'—' }}</dd>
+        <dt>{% translate 'Country' %}</dt>
+        <dd>{{ contact.country|default:'—' }}</dd>
+        <dt>{% translate 'Phone' %}</dt>
+        <dd>{{ contact.phone|default:'—' }}</dd>
+        <dt>{% translate 'Fax' %}</dt>
+        <dd>{{ contact.fax|default:'—' }}</dd>
+        <dt>{% translate 'Email' %}</dt>
+        <dd>
+            <a href="{% url 'subdomains:contact' %}?subdomain={{ object.subdomain_name }}&contact={{ role }}">{% if '@' in contact.email %}{{ contact.email }}{% else %}{% translate 'Send a message' %}{% endif %}</a>
+        </dd>
+    </dl>
+</section>

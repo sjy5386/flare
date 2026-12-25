@@ -1,9 +1,11 @@
 from django.contrib.auth import get_user_model, login
 from django.contrib.auth.decorators import login_required
+from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView, FormView
 from social_django.models import UserSocialAuth
 
@@ -24,12 +26,13 @@ class ProfileView(TemplateView):
 
 
 @method_decorator(login_required, name='dispatch')
-class ProfileUpdateView(FormView):
+class ProfileUpdateView(SuccessMessageMixin, FormView):
+    success_message = _('Your profile was saved.')
     template_name = 'objects/object_form.html'
     form_class = ProfileUpdateForm
     success_url = reverse_lazy('profile')
     extra_context = {
-        'title': 'Update a profile',
+        'title': _('Edit profile'),
     }
 
     def get_initial(self):

@@ -1,34 +1,38 @@
-{% load django_bootstrap5 %}
+{% load i18n %}
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
     <title>{{ title }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {% bootstrap_css %}
+    {# Served on parked domains, so it carries its own styles instead of loading static files. #}
+    <style>
+        :root { color-scheme: light dark; }
+        * { box-sizing: border-box; }
+        body {
+            display: flex; flex-direction: column; min-height: 100vh; margin: 0; padding: 1.5rem;
+            background: #fff; color: #17172b; text-align: center; overflow-wrap: anywhere;
+            font: 1.05rem/1.6 system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+        }
+        main { margin: auto; max-width: 40rem; padding-block: 3rem; }
+        h1 { margin: 0 0 1.5rem; font-size: clamp(1.9rem, 1.4rem + 2.4vw, 3rem); line-height: 1.1; letter-spacing: -.02em; }
+        header { font-weight: 600; }
+        footer { font-size: .9rem; }
+        a { color: #3a36e8; }
+        @media (prefers-color-scheme: dark) {
+            body { background: #111120; color: #ececf6; }
+            a { color: #aaa8ff; }
+        }
+    </style>
 </head>
 <body>
-<header>
-    <div class="container">
-        <h3 class="text-center">{{ domain_name }}</h3>
-    </div>
-</header>
+<header>{{ domain_name }}</header>
 <main>
-    <div class="container">
-        <h1 class="text-center">{{ title }}</h1>
-        <hr>
-        <article class="text-center">
-            {% for line in content.splitlines %}
-                <p>{{ line }}</p>
-            {% endfor %}
-        </article>
-    </div>
+    <h1>{{ title }}</h1>
+    {% for line in content.splitlines %}
+        <p>{{ line }}</p>
+    {% endfor %}
 </main>
-<footer class="fixed-bottom mt-5">
-    <hr>
-    <div class="container">
-        <p class="text-center">Powered by <a href="https://{{ site_domain_name }}">{{ site_name }}</a>.</p>
-    </div>
-</footer>
+<footer>{% blocktranslate trimmed %}Powered by <a href="https://{{ site_domain_name }}">{{ site_name }}</a>{% endblocktranslate %}</footer>
 </body>
 </html>

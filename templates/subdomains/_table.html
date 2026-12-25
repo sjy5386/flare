@@ -1,0 +1,27 @@
+{% load i18n %}
+<table class="data-table">
+    <thead>
+    <tr>
+        <th scope="col">{% translate 'Name' %}</th>
+        <th scope="col">{% translate 'Expires' %}</th>
+        <th scope="col">{% translate 'DNS records' %}</th>
+        <th scope="col"><span class="visually-hidden">{% translate 'Actions' %}</span></th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for object in subdomains %}
+        <tr>
+            <td class="cell-main"><a href="{% url 'subdomains:detail' object.uuid %}">{{ object }}</a></td>
+            <td data-label="{% translate 'Expires' %}"><span>{% include 'subdomains/_expiry.html' %}</span></td>
+            <td data-label="{% translate 'DNS records' %}">{{ object.records }}</td>
+            <td class="cell-actions">
+                {% if object.has_expired or object.expires_soon %}
+                    <a class="btn btn-primary btn-sm" href="{% url 'subdomains:update' object.uuid %}">{% translate 'Renew' %}</a>
+                {% endif %}
+                <a class="btn btn-quiet btn-sm" href="{% url 'dns_records:list' object.uuid %}">{% translate 'Manage DNS' %}</a>
+                <a class="btn btn-quiet btn-sm" href="http://{{ object }}" target="_blank" rel="noopener">{% translate 'Visit' %}</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

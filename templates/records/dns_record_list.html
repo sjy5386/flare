@@ -1,40 +1,56 @@
 {% extends 'common/base.html' %}
+{% load i18n %}
+{% block title %}{% blocktranslate trimmed %}DNS records for {{ subdomain }}{% endblocktranslate %}{% endblock %}
 {% block content %}
-    <div class="d-flex justify-content-between mb-3">
-        <h3>DNS Records {{ subdomain }}</h3>
+    <a class="back" href="{% url 'subdomains:list' %}">← {% translate 'Subdomains' %}</a>
+    <div class="page-head">
         <div>
-            <a class="btn btn-secondary" href="{% url 'dns_records:zone_export' subdomain.uuid %}">Export Zone</a>
-            <a class="btn btn-secondary" href="{% url 'dns_records:zone_import' subdomain.uuid %}">Import Zone</a>
-            <a class="btn btn-primary" href="{% url 'dns_records:create' subdomain.uuid %}">Create</a>
+            <h1>{{ subdomain }}</h1>
+            <p>{% translate 'DNS records' %}</p>
+        </div>
+        <div class="actions">
+            <a class="btn btn-quiet" href="{% url 'dns_records:zone_import' subdomain.uuid %}">{% translate 'Import zone' %}</a>
+            <a class="btn btn-quiet" href="{% url 'dns_records:zone_export' subdomain.uuid %}">{% translate 'Export zone' %}</a>
+            <a class="btn btn-primary" href="{% url 'dns_records:create' subdomain.uuid %}">{% translate 'Create record' %}</a>
         </div>
     </div>
-    <table class="table">
-        <thead>
-        <tr>
-            <th scope="col">UUID</th>
-            <th scope="col">Name</th>
-            <th scope="col">TTL</th>
-            <th scope="col">Type</th>
-            <th scope="col">Data</th>
-            <th scope="col">Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for record in records %}
+    {% if records %}
+        <table class="data-table">
+            <thead>
             <tr>
-                <td><a href="{% url 'dns_records:detail' subdomain.uuid record.uuid %}">{{ record.uuid }}</a></td>
-                <td>{{ record.full_name }}</td>
-                <td>{{ record.ttl }}</td>
-                <td>{{ record.type }}</td>
-                <td>{{ record.data }}</td>
-                <td>
-                    <a class="btn btn-secondary"
-                       href="{% url 'dns_records:update' subdomain.uuid record.uuid %}">Edit</a>
-                    <a class="btn btn-danger"
-                       href="{% url 'dns_records:delete' subdomain.uuid record.uuid %}">Delete</a>
-                </td>
+                <th scope="col">{% translate 'Name' %}</th>
+                <th scope="col">{% translate 'Type' %}</th>
+                <th scope="col">{% translate 'Data' %}</th>
+                <th scope="col">{% translate 'TTL' %}</th>
+                <th scope="col"><span class="visually-hidden">{% translate 'Actions' %}</span></th>
             </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+            {% for record in records %}
+                <tr>
+                    <td class="cell-main">
+                        <a href="{% url 'dns_records:detail' subdomain.uuid record.uuid %}">{{ record.full_name }}</a>
+                    </td>
+                    <td data-label="{% translate 'Type' %}"><span class="tag">{{ record.type }}</span></td>
+                    <td data-label="{% translate 'Data' %}"><span class="mono">{{ record.data }}</span></td>
+                    <td class="text-nowrap" data-label="{% translate 'TTL' %}">{{ record.ttl }}</td>
+                    <td class="cell-actions">
+                        <a class="btn btn-quiet btn-sm"
+                           href="{% url 'dns_records:update' subdomain.uuid record.uuid %}">{% translate 'Edit' %}</a>
+                        <a class="btn btn-quiet btn-quiet-danger btn-sm"
+                           href="{% url 'dns_records:delete' subdomain.uuid record.uuid %}">{% translate 'Delete' %}</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty">
+            <p>{% blocktranslate trimmed %}
+                No records yet, so {{ subdomain }} doesn’t point anywhere. Add an A record for a server’s IP address, or a
+                CNAME for another hostname.
+            {% endblocktranslate %}</p>
+            <a class="btn btn-primary" href="{% url 'dns_records:create' subdomain.uuid %}">{% translate 'Create record' %}</a>
+        </div>
+    {% endif %}
 {% endblock %}

@@ -101,6 +101,7 @@ TEMPLATES = [
 
                 'base.templates.context_processors.site_name',
                 'base.templates.context_processors.remote_ip_address',
+                'base.templates.context_processors.js_strings',
             ],
         },
     },
@@ -162,12 +163,15 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
+LOCALE_PATHS = [BASE_DIR / 'locale']
+
 USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = os.path.join(BASE_DIR, 'out/static')
 
 # Default primary key field type

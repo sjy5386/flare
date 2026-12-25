@@ -1,6 +1,8 @@
 from django.contrib.auth.decorators import login_required
+from django.contrib.messages.views import SuccessMessageMixin
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import FormView
 
 from base.views.generic import RestListView, RestDetailView
@@ -11,17 +13,21 @@ from .providers import get_short_url_provider
 
 @method_decorator(login_required, name='dispatch')
 class ShortUrlListView(RestListView):
-    title = 'Short URLs'
+    title = _('Short URLs')
     url = '/api/short-urls/'
+    empty = _('No short URLs yet. Create one to get a link and a QR code.')
+    columns = ('name', 'short_url', 'long_url', 'created_at')
 
 
 @method_decorator(login_required, name='dispatch')
-class ShortUrlCreateView(FormView):
+class ShortUrlCreateView(SuccessMessageMixin, FormView):
+    success_message = _('%(name)s was created.')
     template_name = 'objects/object_form.html'
     form_class = ShortUrlForm
     success_url = reverse_lazy('short_urls:list')
     extra_context = {
-        'title': 'Create a new short URL',
+        'title': _('Create a short URL'),
+        'submit': _('Create short URL'),
     }
 
     def get_initial(self):
@@ -37,7 +43,7 @@ class ShortUrlCreateView(FormView):
 
 @method_decorator(login_required, name='dispatch')
 class ShortUrlDetailView(RestDetailView):
-    title = 'Short URL detail'
+    title = _('Short URL detail')
     update = False
     delete = False
 

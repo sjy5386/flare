@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from .models import Record
 
@@ -22,5 +23,5 @@ class DnsRecordForm(forms.ModelForm):
 
 
 class ZoneImportForm(forms.Form):
-    zone = forms.CharField(widget=forms.Textarea,
-                           help_text='Name TTL Class Type Data e.g. example 3600 IN A 127.0.0.1')
+    zone = forms.CharField(label=_('Zone'), widget=forms.Textarea,
+                           help_text=_('Name TTL Class Type Data e.g. example 3600 IN A 127.0.0.1'))

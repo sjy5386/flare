@@ -54,6 +54,10 @@ class Subdomain(models.Model):
     def has_expired(self) -> bool:
         return self.expiry < datetime.datetime.now(tz=datetime.timezone.utc)
 
+    def expires_soon(self) -> bool:
+        return not self.has_expired() and self.expiry < (
+                datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(days=14))
+
     @property
     def registrant_contact_uuid(self) -> str:
         return self.registrant.uuid

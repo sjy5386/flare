@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
 
@@ -24,12 +25,18 @@ class RestListView(RestView):
     template_name = 'objects/object_list.html'
     create: bool = True
     detail: bool = True
+    description: str = ''
+    empty: str = _('Nothing here yet.')
+    columns: tuple[str, ...] = ()  # API fields to show; all of them if empty
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context.update({
             'create': self.create,
-            'detail': int(self.detail),
+            'detail': self.detail,
+            'description': self.description,
+            'empty': self.empty,
+            'columns': self.columns,
         })
         return context
 
@@ -39,10 +46,14 @@ class RestDetailView(RestView):
     update = True
     delete = True
 
+    def get_links(self) -> list[dict[str, str]]:
+        return []
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context.update({
             'update': self.update,
             'delete': self.delete,
+            'links': self.get_links(),
         })
         return context

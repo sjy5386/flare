@@ -1,28 +1,20 @@
 {% extends 'common/base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Subdomains' %}{% endblock %}
 {% block content %}
-    <div class="d-flex justify-content-between mb-3">
-        <h3>Subdomains</h3>
-        <div>
-            <a class="btn btn-link" href="{% url 'contacts:list' %}">Contacts</a>
-            <a class="btn btn-primary" href="{% url 'subdomains:search' %}">Search</a>
+    <div class="page-head">
+        <h1>{% translate 'Subdomains' %}</h1>
+        <div class="actions">
+            <a class="btn btn-quiet" href="{% url 'contacts:list' %}">{% translate 'Contacts' %}</a>
+            <a class="btn btn-primary" href="{% url 'subdomains:search' %}">{% translate 'Find a subdomain' %}</a>
         </div>
     </div>
-    <table class="table">
-        <thead>
-        <tr>
-            <th scope="col">UUID</th>
-            <th scope="col">Name</th>
-            <th scope="col">DNS Records</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for object in object_list %}
-            <tr>
-                <td><a href="{% url 'subdomains:detail' object.uuid %}">{{ object.uuid }}</a></td>
-                <td><a href="http://{{ object }}">{{ object }}</a></td>
-                <td><a href="{% url 'dns_records:list' object.uuid %}">{{ object.records }}</a></td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+    {% if object_list %}
+        {% include 'subdomains/_table.html' with subdomains=object_list %}
+    {% else %}
+        <div class="empty">
+            <p>{% translate 'You don’t have any subdomains yet. Search for a name to claim your first one.' %}</p>
+            <a class="btn btn-primary" href="{% url 'subdomains:search' %}">{% translate 'Find a subdomain' %}</a>
+        </div>
+    {% endif %}
 {% endblock %}

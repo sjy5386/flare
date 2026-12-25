@@ -1,69 +1,23 @@
 {% extends 'common/base.html' %}
-{% load django_bootstrap5 %}
+{% load i18n %}
 {% block content %}
-    <h3>{{ title }}</h3>
-    <table id="detail" class="table">
-        <tbody></tbody>
-        {% if not url %}
-            {% for k, v in object.items %}
-                <tr>
-                    <th scope="row">{{ k }}</th>
-                    <td>{{ v }}</td>
-                </tr>
+    <a class="back" href="..">← {% translate 'Back to list' %}</a>
+    <div class="page-head">
+        <h1 id="detail-title">{{ title }}</h1>
+        <div class="actions">
+            {% for link in links %}
+                <a class="btn btn-primary" href="{{ link.url }}">{{ link.label }}</a>
             {% endfor %}
-        {% endif %}
-    </table>
-    {% bootstrap_button content="OK" button_type="link" button_class="btn-primary" href=".." %}
-    {% if update %}
-        {% bootstrap_button content="Update" button_type="link" button_class="btn-secondary" href="./update" %}
-    {% endif %}
-    {% if delete %}
-        {% bootstrap_button content="Delete" button_type="link" button_class="btn-danger" href="./delete" %}
-    {% endif %}
+            {% if update %}<a class="btn btn-quiet" href="./update/">{% translate 'Edit' %}</a>{% endif %}
+            {% if delete %}<a class="btn btn-quiet btn-quiet-danger" href="./delete/">{% translate 'Delete' %}</a>{% endif %}
+        </div>
+    </div>
+    <div data-detail-url="{{ url }}" data-login="{% url 'login' %}" aria-live="polite" aria-busy="true">
+        <p class="muted">{% translate 'Loading…' %}</p>
+    </div>
+{% endblock %}
+{% block scripts %}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
             integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
             crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script>
-        fetch('{{ url }}').then(response =>
-            response.json()
-        ).then(data => {
-            console.log(data);
-            if (!data) {
-                if (data['detail']) {
-                    const p = document.createElement('p');
-                    p.innerText = data['detail'];
-                    document.querySelector('main .container').append(p);
-                }
-                return;
-            }
-            const detailTable = document.querySelector('#detail tbody');
-            Object.entries(data).forEach(([k, v]) => {
-                const tr = document.createElement('tr');
-                const th = document.createElement('th');
-                th.innerText = k;
-                tr.append(th);
-                const td = document.createElement('td');
-                if (URL.canParse(v)) {
-                    const a = document.createElement('a');
-                    a.href = v;
-                    a.target = '_blank';
-                    a.innerText = v;
-                    td.append(a);
-                    try {
-                        const qrcodeDiv = document.createElement('div');
-                        new QRCode(qrcodeDiv, v);
-                        td.append(qrcodeDiv);
-                    } catch (error) {
-                        console.error(error);
-                    }
-                } else {
-                    td.innerText = v;
-                }
-                tr.append(td);
-                detailTable.append(tr);
-            });
-        }).catch(error => {
-            console.error(error);
-        })
-    </script>
 {% endblock %}

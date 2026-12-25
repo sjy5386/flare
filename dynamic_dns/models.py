@@ -17,6 +17,9 @@ class AuthenticationToken(models.Model):
     token = models.CharField(primary_key=True, max_length=32)
     expire_at = models.DateTimeField(null=True)
 
+    def __str__(self):
+        return self.name or str(self.record)
+
     def has_expired(self) -> bool:
         if self.expire_at is None:
             return False

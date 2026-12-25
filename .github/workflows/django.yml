@@ -30,6 +30,11 @@ jobs:
       run: |
         python manage.py makemigrations
         python manage.py migrate
+    - name: Compile Translations
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y gettext
+        python manage.py compilemessages
     - name: Run Tests
       run: |
         python manage.py test

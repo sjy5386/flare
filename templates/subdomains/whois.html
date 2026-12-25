@@ -1,171 +1,50 @@
 {% extends 'common/base.html' %}
-{% load django_bootstrap5 %}
+{% load i18n %}
+{% block title %}{% translate 'WHOIS lookup' %}{% endblock %}
 {% block content %}
-    <h3>WHOIS</h3>
+    <div class="page-head">
+        <div>
+            <h1>{% translate 'WHOIS lookup' %}</h1>
+            <p>{% translate 'See who registered a subdomain and when it expires.' %}</p>
+        </div>
+    </div>
     <form method="get">
-        {% bootstrap_form form %}
-        {% bootstrap_button button_type="submit" content="Lookup" %}
+        <label class="form-label" for="id_q">{% translate 'Subdomain name' %}</label>
+        <div class="inline-form">
+            <input class="form-control" id="id_q" name="q" value="{{ form.initial.q }}" required
+                   placeholder="{% translate 'yourname' %}.{{ site_domain_name }}" autocapitalize="none" autocomplete="off"
+                   spellcheck="false">
+            <button class="btn btn-primary" type="submit">{% translate 'Look up' %}</button>
+        </div>
     </form>
     {% if object %}
-        <table class="table">
-            <tr>
-                <th scope="row">Subdomain Name</th>
-                <td><a href="//{{ object.subdomain_name }}">{{ object.subdomain_name }}</a></td>
-            </tr>
-            <tr>
-                <th scope="row">Registrar WHOIS Server</th>
-                <td>whois.{{ site_domain_name }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrar URL</th>
-                <td><a href="https://{{ site_domain_name }}">https://{{ site_domain_name }}</a></td>
-            </tr>
-            <tr>
-                <th scope="row">Updated Date</th>
-                <td>{{ object.updated_date }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Creation Date</th>
-                <td>{{ object.creation_date }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Expiry Date</th>
-                <td>{{ object.expiry_date }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrar Abuse Contact Email</th>
-                <td><a href="mailto:abuse@{{ site_domain_name }}">abuse@{{ site_domain_name }}</a></td>
-            </tr>
-            <tr>
-                <th scope="row">Status</th>
-                <td>ok</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrant Name</th>
-                <td>{{ object.registrant.name }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrant Organization</th>
-                <td>{{ object.registrant.organization }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrant Street</th>
-                <td>{{ object.registrant.street }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrant City</th>
-                <td>{{ object.registrant.city }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrant State/Province</th>
-                <td>{{ object.registrant.state_province }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrant Postal Code</th>
-                <td>{{ object.registrant.postal_code }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrant Country</th>
-                <td>{{ object.registrant.country }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrant Phone</th>
-                <td>{{ object.registrant.phone }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrant Fax</th>
-                <td>{{ object.registrant.fax }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Registrant Email</th>
-                <td>
-                    <a href="{% url 'subdomains:contact' %}?subdomain={{ object.subdomain_name }}&contact=registrant">{{ object.registrant.email }}</a>
-                </td>
-            </tr>
-            <tr>
-                <th scope="row">Admin Name</th>
-                <td>{{ object.admin.name }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Admin Organization</th>
-                <td>{{ object.admin.organization }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Admin Street</th>
-                <td>{{ object.admin.street }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Admin City</th>
-                <td>{{ object.admin.city }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Admin State/Province</th>
-                <td>{{ object.admin.state_province }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Admin Postal Code</th>
-                <td>{{ object.admin.postal_code }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Admin Country</th>
-                <td>{{ object.admin.country }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Admin Phone</th>
-                <td>{{ object.admin.phone }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Admin Fax</th>
-                <td>{{ object.admin.fax }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Admin Email</th>
-                <td>
-                    <a href="{% url 'subdomains:contact' %}?subdomain={{ object.subdomain_name }}&contact=admin">{{ object.admin.email }}</a>
-                </td>
-            </tr>
-            <tr>
-                <th scope="row">Tech Name</th>
-                <td>{{ object.tech.name }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Tech Organization</th>
-                <td>{{ object.tech.organization }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Tech Street</th>
-                <td>{{ object.tech.street }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Tech City</th>
-                <td>{{ object.tech.city }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Tech State/Province</th>
-                <td>{{ object.tech.state_province }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Tech Postal Code</th>
-                <td>{{ object.tech.postal_code }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Tech Country</th>
-                <td>{{ object.tech.country }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Tech Phone</th>
-                <td>{{ object.tech.phone }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Tech Fax</th>
-                <td>{{ object.tech.fax }}</td>
-            </tr>
-            <tr>
-                <th scope="row">Tech Email</th>
-                <td>
-                    <a href="{% url 'subdomains:contact' %}?subdomain={{ object.subdomain_name }}&contact=tech">{{ object.tech.email }}</a>
-                </td>
-            </tr>
-        </table>
+        <section class="section">
+            <h2>{{ object.subdomain_name }}</h2>
+            <dl class="facts">
+                <dt>{% translate 'Subdomain name' %}</dt>
+                <dd><a href="//{{ object.subdomain_name }}">{{ object.subdomain_name }}</a></dd>
+                <dt>{% translate 'Status' %}</dt>
+                <dd>ok</dd>
+                <dt>{% translate 'Created' %}</dt>
+                <dd>{{ object.creation_date }}</dd>
+                <dt>{% translate 'Updated' %}</dt>
+                <dd>{{ object.updated_date }}</dd>
+                <dt>{% translate 'Expires' %}</dt>
+                <dd>{{ object.expiry_date }}</dd>
+                <dt>{% translate 'Registrar URL' %}</dt>
+                <dd><a href="https://{{ site_domain_name }}">https://{{ site_domain_name }}</a></dd>
+                <dt>{% translate 'Registrar WHOIS server' %}</dt>
+                <dd>whois.{{ site_domain_name }}</dd>
+                <dt>{% translate 'Abuse contact' %}</dt>
+                <dd><a href="mailto:abuse@{{ site_domain_name }}">abuse@{{ site_domain_name }}</a></dd>
+            </dl>
+        </section>
+        {% include 'subdomains/_whois_contact.html' with heading=_('Registrant') role='registrant' contact=object.registrant %}
+        {% include 'subdomains/_whois_contact.html' with heading=_('Admin contact') role='admin' contact=object.admin %}
+        {% include 'subdomains/_whois_contact.html' with heading=_('Tech contact') role='tech' contact=object.tech %}
+    {% elif request.GET.q %}
+        <div class="empty section">
+            <p>{% blocktranslate trimmed with query=request.GET.q %}No registration found for “{{ query }}”. Enter the full name, including the domain.{% endblocktranslate %}</p>
+        </div>
     {% endif %}
 {% endblock %}

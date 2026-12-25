@@ -1,0 +1,857 @@
+# Korean translation for Flare.
+msgid ""
+msgstr ""
+"Project-Id-Version: flare\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 02:28+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Validate your account"
+msgstr "계정 인증"
+
+#, python-format
+msgid "Validate your account %(url)s"
+msgstr "다음 링크를 열어 계정을 인증해 주세요. %(url)s"
+
+msgid "First name"
+msgstr "이름"
+
+msgid "Last name"
+msgstr "성"
+
+msgid "Email address"
+msgstr "이메일 주소"
+
+msgid "Your profile was saved."
+msgstr "프로필을 저장했습니다."
+
+msgid "Edit profile"
+msgstr "프로필 수정"
+
+msgid "UUID"
+msgstr "UUID"
+
+msgid "TTL"
+msgstr "TTL"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Organization"
+msgstr "조직"
+
+msgid "Street"
+msgstr "상세 주소"
+
+msgid "City"
+msgstr "도시"
+
+msgid "State/Province"
+msgstr "시/도"
+
+msgid "Postal code"
+msgstr "우편번호"
+
+msgid "Country"
+msgstr "국가"
+
+msgid "Phone"
+msgstr "전화번호"
+
+msgid "Fax"
+msgstr "팩스"
+
+msgid "Email"
+msgstr "이메일"
+
+msgid "Short URL"
+msgstr "단축 URL"
+
+msgid "Destination"
+msgstr "연결 주소"
+
+msgid "Back half"
+msgstr "단축 코드"
+
+msgid "Domain name"
+msgstr "도메인 이름"
+
+msgid "Subdomain name"
+msgstr "서브도메인 이름"
+
+msgid "Full name"
+msgstr "전체 이름"
+
+msgid "WHOIS privacy"
+msgstr "WHOIS 정보 보호"
+
+msgid "Expires"
+msgstr "만료일"
+
+msgid "Created"
+msgstr "생성일"
+
+msgid "Updated"
+msgstr "수정일"
+
+msgid "Type"
+msgstr "유형"
+
+msgid "Service"
+msgstr "서비스"
+
+msgid "Protocol"
+msgstr "프로토콜"
+
+msgid "Priority"
+msgstr "우선순위"
+
+msgid "Weight"
+msgstr "가중치"
+
+msgid "Port"
+msgstr "포트"
+
+msgid "Target"
+msgstr "대상"
+
+msgid "Data"
+msgstr "데이터"
+
+msgid "Subdomain UUID"
+msgstr "서브도메인 UUID"
+
+msgid "Domain UUID"
+msgstr "도메인 UUID"
+
+msgid "Registrant contact UUID"
+msgstr "등록자 연락처 UUID"
+
+msgid "Admin contact UUID"
+msgstr "관리자 연락처 UUID"
+
+msgid "Tech contact UUID"
+msgstr "기술 담당자 연락처 UUID"
+
+msgid "Billing contact UUID"
+msgstr "결제 담당자 연락처 UUID"
+
+msgid "On"
+msgstr "켜짐"
+
+msgid "Off"
+msgstr "꺼짐"
+
+msgid "Untitled"
+msgstr "이름 없음"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Copied"
+msgstr "복사됨"
+
+msgid "Couldn’t copy"
+msgstr "복사하지 못함"
+
+msgid "Copy short URL"
+msgstr "단축 URL 복사"
+
+msgid "Record details"
+msgstr "상세 정보"
+
+msgid "Previous"
+msgstr "이전"
+
+msgid "Next"
+msgstr "다음"
+
+#, python-brace-format
+msgid "{first}–{last} of {total}"
+msgstr "전체 {total}개 중 {first}–{last}"
+
+msgid "Log in"
+msgstr "로그인"
+
+msgid "Log in to see this page."
+msgstr "이 페이지를 보려면 로그인하세요."
+
+msgid "Try again"
+msgstr "다시 시도"
+
+msgid "This item doesn’t exist, or it isn’t yours."
+msgstr "항목이 없거나 접근 권한이 없습니다."
+
+msgid "This didn’t load. Try again in a moment."
+msgstr "불러오지 못했습니다. 잠시 후 다시 시도해 주세요."
+
+msgid "This didn’t load. Check your connection."
+msgstr "불러오지 못했습니다. 인터넷 연결을 확인해 주세요."
+
+msgid "Nothing here yet."
+msgstr "아직 항목이 없습니다."
+
+msgid "Two-letter country code, e.g. US"
+msgstr "두 글자 국가 코드. 예: KR"
+
+msgid "Country code, a dot, then the number, e.g. +1.1234567890"
+msgstr "국가 번호, 점, 전화번호 순서로 입력하세요. 예: +82.1012345678"
+
+msgid "Same format as the phone number"
+msgstr "전화번호와 같은 형식"
+
+msgid "Please enter your country code. e.g. US"
+msgstr "두 글자 국가 코드를 입력해 주세요. 예: KR"
+
+msgid "Please enter your phone number. e.g. +1.1234567890"
+msgstr "전화번호를 형식에 맞게 입력해 주세요. 예: +82.1012345678"
+
+msgid "Contacts"
+msgstr "연락처"
+
+msgid "Every subdomain needs a contact for its WHOIS record."
+msgstr "서브도메인마다 WHOIS 정보에 쓸 연락처가 필요합니다."
+
+msgid "No contacts yet. Create one before you create a subdomain."
+msgstr "아직 연락처가 없습니다. 서브도메인을 만들기 전에 연락처를 추가하세요."
+
+#, python-format
+msgid "%(name)s was added to your contacts."
+msgstr "연락처에 추가했습니다: %(name)s"
+
+msgid "Create a contact"
+msgstr "연락처 추가"
+
+msgid "Create contact"
+msgstr "연락처 추가"
+
+msgid "Contact detail"
+msgstr "연락처 상세"
+
+#, python-format
+msgid "%(name)s was saved."
+msgstr "저장했습니다: %(name)s"
+
+msgid "Edit contact"
+msgstr "연락처 수정"
+
+msgid "The contact was deleted."
+msgstr "연락처를 삭제했습니다."
+
+msgid "Delete a contact"
+msgstr "연락처 삭제"
+
+#, python-format
+msgid "%(name)s is still used by a subdomain, so it can’t be deleted."
+msgstr "서브도메인에서 사용 중인 연락처라 삭제할 수 없습니다: %(name)s"
+
+msgid "Domains"
+msgstr "도메인"
+
+msgid "You can create subdomains and short URLs on these domains."
+msgstr "아래 도메인으로 서브도메인과 단축 URL을 만들 수 있습니다."
+
+msgid "No domains are available right now."
+msgstr "지금은 사용할 수 있는 도메인이 없습니다."
+
+msgid "Record"
+msgstr "레코드"
+
+msgid "The token was created."
+msgstr "토큰을 만들었습니다."
+
+msgid "Create an authentication token"
+msgstr "인증 토큰 만들기"
+
+msgid "Create token"
+msgstr "토큰 만들기"
+
+msgid "The token was deleted."
+msgstr "토큰을 삭제했습니다."
+
+msgid "Delete an authentication token"
+msgstr "인증 토큰 삭제"
+
+msgid "Zone"
+msgstr "영역"
+
+msgid "Name TTL Class Type Data e.g. example 3600 IN A 127.0.0.1"
+msgstr "이름, TTL, 클래스, 유형, 데이터 순서로 입력하세요. 예: example 3600 IN A 127.0.0.1"
+
+msgid "A - a host address"
+msgstr "A - IPv4 주소"
+
+msgid "NS - an authoritative name server"
+msgstr "NS - 권한 있는 네임서버"
+
+msgid "CNAME - the canonical name for an alias"
+msgstr "CNAME - 별칭이 가리키는 호스트 이름"
+
+msgid "MX - mail exchange"
+msgstr "MX - 메일 서버"
+
+msgid "TXT - text strings"
+msgstr "TXT - 텍스트"
+
+msgid "AAAA - IP6 Address"
+msgstr "AAAA - IPv6 주소"
+
+msgid "SRV - Server Selection"
+msgstr "SRV - 서비스 위치"
+
+msgid "Required for SRV record."
+msgstr "SRV 레코드에 필요합니다."
+
+msgid "Required for MX and SRV records."
+msgstr "MX와 SRV 레코드에 필요합니다."
+
+#, python-format
+msgid "The %(type)s record was created."
+msgstr "%(type)s 레코드를 만들었습니다."
+
+#, python-format
+msgid "The name must end with %(name)s."
+msgstr "이름의 끝부분이 다음과 같아야 합니다: %(name)s"
+
+msgid "DNS Record detail"
+msgstr "DNS 레코드 상세"
+
+#, python-format
+msgid "The %(type)s record was saved."
+msgstr "%(type)s 레코드를 저장했습니다."
+
+msgid "The name and type can’t be changed."
+msgstr "이름과 유형은 변경할 수 없습니다."
+
+msgid "The record was deleted."
+msgstr "레코드를 삭제했습니다."
+
+msgid "Delete a record"
+msgstr "레코드 삭제"
+
+msgid "The zone was imported."
+msgstr "영역을 가져왔습니다."
+
+#, python-format
+msgid "Import zone %(subdomain)s"
+msgstr "%(subdomain)s 영역 가져오기"
+
+msgid "Import zone"
+msgstr "영역 가져오기"
+
+msgid "Your name"
+msgstr "보내는 사람 이름"
+
+msgid "Your email"
+msgstr "보내는 사람 이메일"
+
+msgid "Abusive subdomain name or short URL"
+msgstr "신고할 서브도메인 또는 단축 URL"
+
+msgid "Subject"
+msgstr "제목"
+
+msgid "Body"
+msgstr "내용"
+
+msgid "Thanks. Your report was submitted."
+msgstr "신고를 접수했습니다. 알려 주셔서 감사합니다."
+
+msgid "Report abuse"
+msgstr "악용 신고"
+
+msgid "Tell us about a subdomain or short URL that is being misused."
+msgstr "악용되고 있는 서브도메인이나 단축 URL을 알려 주세요."
+
+msgid "Submit report"
+msgstr "신고하기"
+
+msgid "Domain"
+msgstr "도메인"
+
+msgid "Long URL"
+msgstr "원본 URL"
+
+msgid "This string is not allowed."
+msgstr "사용할 수 없는 문자열입니다."
+
+msgid "Short URLs"
+msgstr "단축 URL"
+
+msgid "No short URLs yet. Create one to get a link and a QR code."
+msgstr "아직 단축 URL이 없습니다. 새로 만들면 짧은 링크와 QR 코드를 받을 수 있습니다."
+
+#, python-format
+msgid "%(name)s was created."
+msgstr "만들었습니다: %(name)s"
+
+msgid "Create a short URL"
+msgstr "단축 URL 만들기"
+
+msgid "Create short URL"
+msgstr "단축 URL 만들기"
+
+msgid "Short URL detail"
+msgstr "단축 URL 상세"
+
+msgid "Hide unavailable"
+msgstr "사용할 수 없는 이름 숨기기"
+
+msgid "Registrant"
+msgstr "등록자"
+
+msgid "Admin"
+msgstr "관리자"
+
+msgid "Tech"
+msgstr "기술 담당자"
+
+msgid "Billing"
+msgstr "결제 담당자"
+
+msgid "Message"
+msgstr "메시지"
+
+msgid "Hide contact details in WHOIS"
+msgstr "WHOIS에서 연락처 정보 숨기기"
+
+msgid "This is an invalid name."
+msgstr "올바르지 않은 이름입니다."
+
+msgid "This name is reserved."
+msgstr "예약된 이름입니다."
+
+msgid "Contact the subdomain owner"
+msgstr "서브도메인 소유자에게 문의"
+
+msgid "Send message"
+msgstr "메시지 보내기"
+
+msgid "Your message wasn’t sent. Try again in a moment."
+msgstr "메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요."
+
+#, python-format
+msgid "Your message to the owner of %(subdomain)s was submitted."
+msgstr "%(subdomain)s 소유자에게 보내는 메시지를 접수했습니다."
+
+msgid "Enter the full name, including the domain."
+msgstr "도메인까지 포함한 전체 이름을 입력하세요."
+
+#, python-format
+msgid "%(name)s.%(domain)s is yours. Add a DNS record to point it somewhere."
+msgstr "%(name)s.%(domain)s 서브도메인을 만들었습니다. DNS 레코드를 추가해 연결해 보세요."
+
+msgid "Create a subdomain"
+msgstr "서브도메인 만들기"
+
+msgid "Subdomains last 90 days. You can renew them at any time."
+msgstr "서브도메인은 90일 동안 유지되며 언제든지 갱신할 수 있습니다."
+
+msgid "Create subdomain"
+msgstr "서브도메인 만들기"
+
+msgid "Before creating a subdomain, you must create a contact."
+msgstr "서브도메인을 만들려면 먼저 연락처를 추가해야 합니다."
+
+msgid "Subdomain detail"
+msgstr "서브도메인 상세"
+
+msgid "Manage DNS"
+msgstr "DNS 관리"
+
+#, python-format
+msgid "%(name)s.%(domain)s was saved and renewed for 90 days."
+msgstr "%(name)s.%(domain)s 서브도메인을 저장하고 90일 갱신했습니다."
+
+msgid "Edit subdomain"
+msgstr "서브도메인 수정"
+
+msgid "Saving also renews the subdomain for 90 days from today."
+msgstr "저장하면 만료일도 오늘부터 90일 뒤로 갱신됩니다."
+
+msgid "Save and renew"
+msgstr "저장하고 갱신"
+
+msgid "The subdomain was deleted."
+msgstr "서브도메인을 삭제했습니다."
+
+msgid "Delete a subdomain"
+msgstr "서브도메인 삭제"
+
+msgid "Check your email"
+msgstr "이메일을 확인하세요"
+
+#, python-format
+msgid "We sent a validation link to <strong>%(email)s</strong>."
+msgstr "<strong>%(email)s</strong> 주소로 인증 링크를 보냈습니다."
+
+msgid "We sent a validation link."
+msgstr "인증 링크를 보냈습니다."
+
+msgid "Open it to finish logging in."
+msgstr "링크를 열면 로그인이 완료됩니다."
+
+msgid "Profile"
+msgstr "프로필"
+
+msgid "Log out"
+msgstr "로그아웃"
+
+msgid "Security"
+msgstr "보안"
+
+msgid "Last login"
+msgstr "마지막 로그인"
+
+msgid "Date joined"
+msgstr "가입일"
+
+msgid "Connected accounts"
+msgstr "연결된 계정"
+
+msgid "None"
+msgstr "없음"
+
+msgid "Change password"
+msgstr "비밀번호 변경"
+
+msgid "Unregister"
+msgstr "회원 탈퇴"
+
+msgid "Deactivates your account. You’ll be asked to confirm with your password."
+msgstr "계정을 비활성화합니다. 비밀번호를 한 번 더 확인합니다."
+
+msgid "Register"
+msgstr "회원가입"
+
+msgid "Already registered?"
+msgstr "이미 가입하셨나요?"
+
+msgid "This deactivates your account and you won’t be able to log in. Enter your password to confirm."
+msgstr "계정이 비활성화되어 더 이상 로그인할 수 없습니다. 계속하려면 비밀번호를 입력하세요."
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Free subdomains and short URLs"
+msgstr "무료 서브도메인과 단축 URL"
+
+msgid "Skip to content"
+msgstr "본문으로 건너뛰기"
+
+msgid "WHOIS lookup"
+msgstr "WHOIS 조회"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Main"
+msgstr "주 메뉴"
+
+msgid "Subdomains"
+msgstr "서브도메인"
+
+msgid "My IP address"
+msgstr "내 IP 주소"
+
+msgid "Staff"
+msgstr "운영진"
+
+msgid "Authentication tokens"
+msgstr "인증 토큰"
+
+msgid "A token lets a device update one DNS record when its IP address changes."
+msgstr "토큰을 사용하면 기기의 IP 주소가 바뀔 때 DNS 레코드 하나를 업데이트할 수 있습니다."
+
+msgid "Token"
+msgstr "토큰"
+
+msgid "Actions"
+msgstr "작업"
+
+msgid "Expired"
+msgstr "만료됨"
+
+msgid "Never"
+msgstr "만료 없음"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "No tokens yet. Create one for an A or AAAA record to keep it up to date."
+msgstr "아직 토큰이 없습니다. A 또는 AAAA 레코드용 토큰을 만들어 최신 IP 주소로 유지하세요."
+
+msgid "Dashboard"
+msgstr "대시보드"
+
+msgid "Pick a name, point it at your server, and manage its DNS records here."
+msgstr "원하는 이름을 골라 서버에 연결하고, DNS 레코드까지 여기서 관리하세요."
+
+msgid "yourname"
+msgstr "yourname"
+
+msgid "Search"
+msgstr "검색"
+
+#, python-format
+msgid "Available on %(domain_list)s"
+msgstr "사용 가능한 도메인: %(domain_list)s"
+
+msgid "Find a subdomain"
+msgstr "서브도메인 찾기"
+
+#, python-format
+msgid "<strong>%(n)s</strong>subdomain"
+msgid_plural "<strong>%(n)s</strong>subdomains"
+msgstr[0] "<strong>%(n)s</strong>서브도메인"
+
+#, python-format
+msgid "<strong>%(n)s</strong>short URL"
+msgid_plural "<strong>%(n)s</strong>short URLs"
+msgstr[0] "<strong>%(n)s</strong>단축 URL"
+
+#, python-format
+msgid "<strong>%(n)s</strong>contact"
+msgid_plural "<strong>%(n)s</strong>contacts"
+msgstr[0] "<strong>%(n)s</strong>연락처"
+
+msgid "Expiring first"
+msgstr "만료가 가까운 순"
+
+msgid "Shorten a URL"
+msgstr "URL 단축"
+
+msgid "Turn a long link into a short one with a QR code."
+msgstr "긴 링크를 짧게 줄이고 QR 코드도 받으세요."
+
+msgid "You’ll need to log in."
+msgstr "로그인이 필요합니다."
+
+msgid "Shorten"
+msgstr "단축하기"
+
+msgid "Check a name"
+msgstr "이름 확인"
+
+msgid "See which domains still have the subdomain you want."
+msgstr "원하는 서브도메인을 어느 도메인에서 쓸 수 있는지 확인하세요."
+
+msgid "Set up a subdomain"
+msgstr "서브도메인 시작하기"
+
+msgid "Search for an available name."
+msgstr "사용할 수 있는 이름을 검색합니다."
+
+#, python-format
+msgid "<a href=\"%(register_url)s\">Register</a> and add a contact."
+msgstr "<a href=\"%(register_url)s\">회원가입</a>하고 연락처를 추가합니다."
+
+msgid "Create the subdomain."
+msgstr "서브도메인을 만듭니다."
+
+msgid "Add DNS records to point it at your site."
+msgstr "DNS 레코드를 추가해 사이트에 연결합니다."
+
+#, python-format
+msgid "Delete <strong>%(object)s</strong>? This can’t be undone."
+msgstr "다음 항목을 삭제할까요? <strong>%(object)s</strong> 삭제하면 되돌릴 수 없습니다."
+
+msgid "Back to list"
+msgstr "목록으로"
+
+msgid "Edit"
+msgstr "수정"
+
+msgid "Loading…"
+msgstr "불러오는 중…"
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Create"
+msgstr "만들기"
+
+#, python-format
+msgid "Powered by <a href=\"https://%(site_domain_name)s\">%(site_name)s</a>"
+msgstr "<a href=\"https://%(site_domain_name)s\">%(site_name)s</a> 제공"
+
+#, python-format
+msgid "Use my IP address (%(remote_ip_address)s)"
+msgstr "내 IP 주소 사용 (%(remote_ip_address)s)"
+
+msgid "Create a DNS record"
+msgstr "DNS 레코드 만들기"
+
+#, python-format
+msgid "For %(subdomain)s"
+msgstr "%(subdomain)s"
+
+msgid "Create record"
+msgstr "레코드 만들기"
+
+#, python-format
+msgid "DNS records for %(subdomain)s"
+msgstr "%(subdomain)s DNS 레코드"
+
+msgid "DNS records"
+msgstr "DNS 레코드"
+
+msgid "Export zone"
+msgstr "영역 내보내기"
+
+#, python-format
+msgid "No records yet, so %(subdomain)s doesn’t point anywhere. Add an A record for a server’s IP address, or a CNAME for another hostname."
+msgstr "아직 레코드가 없어 %(subdomain)s 주소가 어디에도 연결되지 않습니다. 서버 IP 주소에 연결하려면 A 레코드를, 다른 호스트 이름에 연결하려면 CNAME 레코드를 추가하세요."
+
+msgid "Edit DNS record"
+msgstr "DNS 레코드 수정"
+
+#, python-format
+msgid "For %(subdomain)s. To change the name or type, create a new record."
+msgstr "%(subdomain)s. 이름이나 유형을 바꾸려면 레코드를 새로 만드세요."
+
+msgid "Save record"
+msgstr "레코드 저장"
+
+msgid "Logged out"
+msgstr "로그아웃됨"
+
+msgid "You’re logged out"
+msgstr "로그아웃했습니다"
+
+msgid "Log in again"
+msgstr "다시 로그인"
+
+msgid "Your account doesn’t have access to this page. Log in with an account that does."
+msgstr "이 계정으로는 페이지를 볼 수 없습니다. 권한이 있는 계정으로 로그인하세요."
+
+msgid "or"
+msgstr "또는"
+
+msgid "Log in with GitHub"
+msgstr "GitHub으로 로그인"
+
+msgid "Lost password?"
+msgstr "비밀번호를 잊으셨나요?"
+
+msgid "Password changed"
+msgstr "비밀번호를 변경했습니다"
+
+msgid "Back to profile"
+msgstr "프로필로 돌아가기"
+
+msgid "You can log in with your new password."
+msgstr "새 비밀번호로 로그인할 수 있습니다."
+
+msgid "Set a new password"
+msgstr "새 비밀번호 설정"
+
+msgid "This reset link doesn’t work"
+msgstr "사용할 수 없는 재설정 링크입니다"
+
+msgid "It may have expired or already been used. Request a new one to continue."
+msgstr "만료되었거나 이미 사용한 링크일 수 있습니다. 새 링크를 요청해 주세요."
+
+msgid "Request a new link"
+msgstr "새 링크 요청"
+
+msgid "If an account uses that address, we’ve sent instructions for setting a new password. If they don’t arrive in a few minutes, check your spam folder."
+msgstr "입력한 주소로 가입된 계정이 있으면 새 비밀번호 설정 방법을 보내 드립니다. 몇 분이 지나도 메일이 오지 않으면 스팸함을 확인해 주세요."
+
+msgid "Back to log in"
+msgstr "로그인으로 돌아가기"
+
+msgid "Reset password"
+msgstr "비밀번호 재설정"
+
+msgid "Enter your email address and we’ll send you a link to set a new password."
+msgstr "이메일 주소를 입력하면 새 비밀번호를 설정할 수 있는 링크를 보내 드립니다."
+
+msgid "Send link"
+msgstr "링크 보내기"
+
+#, python-format
+msgid "Expired %(date)s"
+msgstr "%(date)s 만료됨"
+
+#, python-format
+msgid "Renew by %(date)s"
+msgstr "%(date)s까지 갱신"
+
+msgid "Renew"
+msgstr "갱신"
+
+msgid "Visit"
+msgstr "사이트 열기"
+
+msgid "Send a message"
+msgstr "메시지 보내기"
+
+msgid "3 to 63 letters, numbers or hyphens."
+msgstr "영문, 숫자, 하이픈(-)으로 3~63자"
+
+msgid "Results"
+msgstr "검색 결과"
+
+msgid "Subdomain"
+msgstr "서브도메인"
+
+msgid "Status"
+msgstr "상태"
+
+msgid "Available"
+msgstr "사용 가능"
+
+msgid "Unavailable"
+msgstr "사용 불가"
+
+#, python-format
+msgid "No available matches for “%(query)s”. Try another name or more domains."
+msgstr "“%(query)s” 이름으로 사용할 수 있는 서브도메인이 없습니다. 다른 이름을 입력하거나 도메인을 더 선택해 보세요."
+
+msgid "You don’t have any subdomains yet. Search for a name to claim your first one."
+msgstr "아직 서브도메인이 없습니다. 원하는 이름을 검색해 첫 서브도메인을 만들어 보세요."
+
+msgid "See who registered a subdomain and when it expires."
+msgstr "서브도메인의 등록자와 만료일을 확인하세요."
+
+msgid "Look up"
+msgstr "조회"
+
+msgid "Registrar URL"
+msgstr "등록기관 URL"
+
+msgid "Registrar WHOIS server"
+msgstr "등록기관 WHOIS 서버"
+
+msgid "Abuse contact"
+msgstr "악용 신고 연락처"
+
+msgid "Admin contact"
+msgstr "관리자 연락처"
+
+msgid "Tech contact"
+msgstr "기술 담당자 연락처"
+
+#, python-format
+msgid "No registration found for “%(query)s”. Enter the full name, including the domain."
+msgstr "“%(query)s” 등록 정보를 찾을 수 없습니다. 도메인까지 포함한 전체 이름을 입력하세요."
+
+msgid "What is my IP address?"
+msgstr "내 IP 주소"
+
+msgid "Speed test"
+msgstr "속도 측정"
+
+msgid "Continent"
+msgstr "대륙"
+
+msgid "Region"
+msgstr "지역"

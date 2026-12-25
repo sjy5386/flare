@@ -67,6 +67,21 @@ sh deploy.sh
 python manage.py migrate
 ```
 
+### Compile translations
+
+The site is available in English and Korean. Install [gettext](https://www.gnu.org/software/gettext/), then compile the
+translations. Deployment does this for you.
+
+```shell
+python manage.py compilemessages -i venv -i build
+```
+
+After changing any text, update `locale/ko/LC_MESSAGES/django.po` and compile again.
+
+```shell
+python manage.py makemessages -l ko --no-location --no-wrap -i venv -i build -i dynamic_dns_client
+```
+
 ### Create superuser
 
 ```shell
@@ -87,7 +102,7 @@ cp ./docker/nginx/sites-enabled/flare.conf <your-nginx-sites-enabled-directory>
 nano <your-nginx-sites-enabled-directory>/flare.conf
 ```
 
-* You can get static files from `./out/static`.
+* You can get static files from `./out/static`. The site's own CSS and JavaScript are served from there, so `/static/` must stay in sync with it after each deploy.
 
 3. Reload NGINX.
 
