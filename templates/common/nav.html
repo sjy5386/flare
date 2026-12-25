@@ -7,6 +7,5 @@
         <a href="{% url 'domains:list' %}" {% if app == 'domains' %}aria-current="true"{% endif %}>{% translate 'Domains' %}</a>
         <a href="{% url 'what_is_my_ip_address' %}"
            {% if name == 'what_is_my_ip_address' %}aria-current="true"{% endif %}>{% translate 'My IP address' %}</a>
-        <a href="https://www.vultr.com/?ref=9007421-8H" target="_blank" rel="noopener">{% translate 'Cloud hosting' %}</a>
     </nav>
 {% endwith %}

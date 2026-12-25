@@ -561,9 +561,6 @@ msgstr "서브도메인"
 msgid "My IP address"
 msgstr "내 IP 주소"
 
-msgid "Cloud hosting"
-msgstr "클라우드 호스팅"
-
 msgid "Staff"
 msgstr "운영진"
 
