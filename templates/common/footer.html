@@ -1,3 +1,6 @@
+<span>{{ site_name }}</span>
+<a href="{% url 'subdomains:whois' %}">WHOIS lookup</a>
+<a href="{% url 'reports:create' %}">Report abuse</a>
 {% if user.is_staff %}
     <a href="{% url 'admin:index' %}">Admin</a>
 {% endif %}

@@ -3,9 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ object.short_url }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            display: grid; place-content: center; justify-items: center; gap: 1.25rem; min-height: 100vh; margin: 0;
+            padding: 1rem; box-sizing: border-box; background: #fff; color: #17172b;
+            font: 1.05rem/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-wrap: anywhere;
+        }
+    </style>
 </head>
 <body>
 <div id="qrcode"></div>
+<div>{{ object.short_url }}</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
         integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>

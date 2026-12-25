@@ -1,36 +1,32 @@
 {% extends 'common/base.html' %}
 {% load django_bootstrap5 %}
+{% block title %}Log in{% endblock %}
 {% block content %}
-    <h3>Login</h3>
-
-    {% if form.errors %}
-        <p>Your username and password didn't match. Please try again.</p>
-    {% endif %}
-
-    {% if next %}
-        {% if user.is_authenticated %}
-            <p>Your account doesn't have access to this page. To proceed,
-                please login with an account that has access.</p>
-        {% else %}
-            <p>Please login to see this page.</p>
+    <div class="auth-page">
+        <h1>Log in</h1>
+        {% if next %}
+            {% if user.is_authenticated %}
+                <div class="alert alert-warning">Your account doesn’t have access to this page. Log in with an account
+                    that does.</div>
+            {% else %}
+                <div class="alert alert-info">Log in to see this page.</div>
+            {% endif %}
         {% endif %}
-    {% endif %}
-
-    <form method="post" action="{% url 'login' %}">
-        {% csrf_token %}
-        {% bootstrap_form form %}
-
-        {% bootstrap_button button_type="submit" content="Login" %}
-        <input type="hidden" name="next" value="{{ next }}">
-    </form>
-
-    {# Assumes you set up the password_reset view in your URLconf #}
-    <p><a href="{% url 'password_reset' %}">Lost password?</a></p>
-    <p><a href="{% url 'register' %}">Register</a></p>
-
-    <form method="post" action="{% url 'social:begin' 'github' %}" class="d-inline">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ next }}">
-        <button type="submit" class="btn btn-link p-0">Login with GitHub</button>
-    </form>
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            {% bootstrap_form form %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="btn btn-primary" type="submit">Log in</button>
+        </form>
+        <div class="divider">or</div>
+        <form method="post" action="{% url 'social:begin' 'github' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="btn btn-quiet" type="submit">Log in with GitHub</button>
+        </form>
+        <div class="auth-links">
+            <a href="{% url 'register' %}">Register</a>
+            <a href="{% url 'password_reset' %}">Lost password?</a>
+        </div>
+    </div>
 {% endblock %}

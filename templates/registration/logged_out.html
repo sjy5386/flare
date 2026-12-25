@@ -1,6 +1,8 @@
 {% extends "common/base.html" %}
-
+{% block title %}Logged out{% endblock %}
 {% block content %}
-    <p>Logged out!</p>
-    <a href="{% url 'login' %}">Click here to login again.</a>
+    <div class="auth-page">
+        <h1>You’re logged out</h1>
+        <a class="btn btn-primary" href="{% url 'login' %}">Log in again</a>
+    </div>
 {% endblock %}

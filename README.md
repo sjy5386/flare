@@ -87,7 +87,7 @@ cp ./docker/nginx/sites-enabled/flare.conf <your-nginx-sites-enabled-directory>
 nano <your-nginx-sites-enabled-directory>/flare.conf
 ```
 
-* You can get static files from `./out/static`.
+* You can get static files from `./out/static`. The site's own CSS and JavaScript are served from there, so `/static/` must stay in sync with it after each deploy.
 
 3. Reload NGINX.
 

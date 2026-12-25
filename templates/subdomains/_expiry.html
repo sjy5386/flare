@@ -1,0 +1,7 @@
+{% if object.has_expired %}
+    <span class="tag tag-bad">Expired {{ object.expiry|date:'DATE_FORMAT' }}</span>
+{% elif object.expires_soon %}
+    <span class="tag tag-warn">Renew by {{ object.expiry|date:'DATE_FORMAT' }}</span>
+{% else %}
+    {{ object.expiry|date:'DATE_FORMAT' }}
+{% endif %}

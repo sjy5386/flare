@@ -1,17 +1,11 @@
-<ul class="nav">
-    <li class="nav-item">
-        <a class="nav-link" href="{% url 'subdomains:list' %}">Subdomains</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{% url 'short_urls:list' %}">Short URLs</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{% url 'domains:list' %}">Domains</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="https://www.vultr.com/?ref=9007421-8H" target="_blank">Cloud Hosting</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{% url 'what_is_my_ip_address' %}">What is my IP address?</a>
-    </li>
-</ul>
+{% with app=request.resolver_match.app_name name=request.resolver_match.url_name %}
+    <nav class="site-nav" aria-label="Main">
+        <a href="{% url 'subdomains:list' %}"
+           {% if app == 'subdomains' or app == 'dns_records' or app == 'contacts' %}aria-current="true"{% endif %}>Subdomains</a>
+        <a href="{% url 'short_urls:list' %}" {% if app == 'short_urls' %}aria-current="true"{% endif %}>Short URLs</a>
+        <a href="{% url 'domains:list' %}" {% if app == 'domains' %}aria-current="true"{% endif %}>Domains</a>
+        <a href="{% url 'what_is_my_ip_address' %}"
+           {% if name == 'what_is_my_ip_address' %}aria-current="true"{% endif %}>My IP address</a>
+        <a href="https://www.vultr.com/?ref=9007421-8H" target="_blank" rel="noopener">Cloud hosting</a>
+    </nav>
+{% endwith %}

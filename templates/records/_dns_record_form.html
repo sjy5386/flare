@@ -1,0 +1,12 @@
+{% load django_bootstrap5 %}
+<form method="post" data-dns-form>
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    <button class="btn btn-quiet btn-sm" type="button" data-use-ip="{{ remote_ip_address }}" hidden>
+        Use my IP address ({{ remote_ip_address }})
+    </button>
+    <div class="actions mt-4">
+        <button class="btn btn-primary" type="submit">{{ submit }}</button>
+        <a class="btn btn-quiet" href="{% url 'dns_records:list' subdomain.uuid %}">Cancel</a>
+    </div>
+</form>

@@ -1,27 +1,47 @@
 {% extends 'common/base.html' %}
+{% block title %}Authentication tokens{% endblock %}
 {% block content %}
-    <div class="d-flex justify-content-between mb-3">
-        <h3>Authentication Tokens</h3>
-        <a class="btn btn-primary" href="{% url 'dynamic_dns:create' %}">Create</a>
+    <div class="page-head">
+        <div>
+            <h1>Authentication tokens</h1>
+            <p>A token lets a device update one DNS record when its IP address changes.</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'dynamic_dns:create' %}">Create token</a>
     </div>
-    <table class="table">
-        <thead>
-        <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Record</th>
-            <th scope="col">Token</th>
-            <th scope="col">Expire At</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for object in object_list %}
+    {% if object_list %}
+        <table class="data-table">
+            <thead>
             <tr>
-                <td>{{ object.name }}</td>
-                <td>{{ object.record }}</td>
-                <td>{{ object.token }}</td>
-                <td>{{ object.expire_at }}</td>
+                <th scope="col">Name</th>
+                <th scope="col">Record</th>
+                <th scope="col">Token</th>
+                <th scope="col">Expires</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
             </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+            {% for object in object_list %}
+                <tr>
+                    <td class="cell-main">{{ object.name|default:'Untitled' }}</td>
+                    <td data-label="Record"><span class="mono">{{ object.record }}</span></td>
+                    <td data-label="Token"><span class="mono">{{ object.token }}</span></td>
+                    <td data-label="Expires">
+                        {% if object.has_expired %}<span class="tag tag-bad">Expired</span>{% else %}
+                            {{ object.expire_at|date:'DATE_FORMAT'|default:'Never' }}{% endif %}
+                    </td>
+                    <td class="cell-actions">
+                        <button class="btn btn-quiet btn-sm" type="button" data-copy="{{ object.token }}">Copy</button>
+                        <a class="btn btn-quiet btn-quiet-danger btn-sm"
+                           href="{% url 'dynamic_dns:delete' object.token %}">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty">
+            <p>No tokens yet. Create one for an A or AAAA record to keep it up to date.</p>
+            <a class="btn btn-primary" href="{% url 'dynamic_dns:create' %}">Create token</a>
+        </div>
+    {% endif %}
 {% endblock %}

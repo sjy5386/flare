@@ -1,6 +1,7 @@
 import ipaddress
 
 from django.contrib.auth.decorators import login_required
+from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
@@ -50,12 +51,14 @@ class AuthenticationTokenListView(ListView):
 
 
 @method_decorator(login_required, name='dispatch')
-class AuthenticationTokenCreateView(FormView):
+class AuthenticationTokenCreateView(SuccessMessageMixin, FormView):
+    success_message = 'The token was created.'
     template_name = 'objects/object_form.html'
     form_class = AuthenticationTokenForm
     success_url = reverse_lazy('dynamic_dns:list')
     extra_context = {
-        'title': 'Create a new authentication token',
+        'title': 'Create an authentication token',
+        'submit': 'Create token',
     }
 
     def form_valid(self, form):
@@ -64,7 +67,8 @@ class AuthenticationTokenCreateView(FormView):
 
 
 @method_decorator(login_required, name='dispatch')
-class AuthenticationTokenDeleteView(DeleteView):
+class AuthenticationTokenDeleteView(SuccessMessageMixin, DeleteView):
+    success_message = 'The token was deleted.'
     template_name = 'objects/object_confirm_delete.html'
     success_url = reverse_lazy('dynamic_dns:list')
     extra_context = {

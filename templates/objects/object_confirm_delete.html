@@ -1,11 +1,16 @@
 {% extends 'common/base.html' %}
 {% load django_bootstrap5 %}
 {% block content %}
-    <h3>{{ title }}</h3>
-    <form method="post">
-        {% csrf_token %}
-        <p>Are you sure you want to delete "{{ object }}"?</p>
-        {% bootstrap_form form %}
-        {% bootstrap_button button_type="submit" button_class="btn-danger" content="Delete" %}
-    </form>
+    <div class="form-page">
+        <div class="page-head"><h1>{{ title }}</h1></div>
+        <form method="post">
+            {% csrf_token %}
+            <p>Delete <strong>{{ object }}</strong>? This can’t be undone.</p>
+            {% bootstrap_form form %}
+            <div class="actions mt-4">
+                <button class="btn btn-danger" type="submit">Delete</button>
+                <a class="btn btn-quiet" href="../../">Cancel</a>
+            </div>
+        </form>
+    </div>
 {% endblock %}

@@ -10,24 +10,25 @@ from ..geoip import MaxMindGeoIpWebServicesClient
 from ..http import get_remote_ip_address, is_private_ip_address
 from ..settings import BASE_DIR
 from contacts.models import Contact
-from shorturls.forms import ShortUrlLiteForm
+from domains.models import Domain
 from shorturls.models import ShortUrl
-from subdomains.forms import SubdomainSearchLiteForm
 from subdomains.models import Subdomain
 
 
 @require_GET
 def index(request: HttpRequest) -> HttpResponse:
-    context = {
-        'subdomain_form': SubdomainSearchLiteForm(),
-        'short_url_form': ShortUrlLiteForm(),
-    }
     if request.user.is_authenticated:
-        context.update({
-            'subdomains': Subdomain.objects.filter(user=request.user),
-            'contacts': Contact.objects.filter(user=request.user),
-            'shorturls': ShortUrl.objects.filter(user=request.user),
-        })
+        subdomains = Subdomain.objects.filter(user=request.user)
+        context = {
+            'subdomains': subdomains.select_related('domain').order_by('expiry')[:5],
+            'subdomain_count': subdomains.count(),
+            'contact_count': Contact.objects.filter(user=request.user).count(),
+            'short_url_count': ShortUrl.objects.filter(user=request.user).count(),
+        }
+    else:
+        context = {
+            'domains': Domain.objects.filter(is_active=True).order_by('name')[:5],
+        }
     return render(request, 'index.html', context)
 
 

@@ -1,13 +1,16 @@
 {% extends 'common/base.html' %}
 {% load django_bootstrap5 %}
+{% block title %}Register{% endblock %}
 {% block content %}
-    <form method="post">
-        {% csrf_token %}
-        {% bootstrap_form form %}
-
-        {% bootstrap_button button_type="submit" content="Register" %}
-    </form>
-
-    <p><a href="{% url 'login' %}">Login</a></p>
-
+    <div class="auth-page">
+        <h1>Register</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% bootstrap_form form %}
+            <button class="btn btn-primary" type="submit">Register</button>
+        </form>
+        <div class="auth-links">
+            <span>Already registered? <a href="{% url 'login' %}">Log in</a></span>
+        </div>
+    </div>
 {% endblock %}

@@ -1,22 +1,28 @@
 {% extends 'common/base.html' %}
-{% load django_bootstrap5 %}
+{% block title %}What is my IP address?{% endblock %}
 {% block content %}
-    <h3>What is my IP address?</h3>
-    <p>My IP address is <strong>{{ remote_ip_address }}</strong>.</p>
-    <table class="table">
-        {% for k, v in info.items %}
-            <tr>
-                <th>{{ k }}</th>
-                <td>{{ v }}</td>
-            </tr>
-        {% endfor %}
-    </table>
-    <ul>
-        <li><a href="https://iplookup.flagfox.net/?ip={{ remote_ip_address }}" target="_blank">Lookup</a></li>
-        <li><a href="https://speed.cloudflare.com" target="_blank">Internet Speed Test</a></li>
-    </ul>
+    <div class="page-head">
+        <div>
+            <h1 class="fs-5">What is my IP address?</h1>
+            <div class="ip-address">{{ remote_ip_address }}</div>
+        </div>
+        <div class="actions">
+            <button class="btn btn-primary" type="button" data-copy="{{ remote_ip_address }}">Copy</button>
+            <a class="btn btn-quiet" href="https://iplookup.flagfox.net/?ip={{ remote_ip_address }}" target="_blank"
+               rel="noopener">Look up</a>
+            <a class="btn btn-quiet" href="https://speed.cloudflare.com" target="_blank" rel="noopener">Speed test</a>
+        </div>
+    </div>
     {% if info %}
-        <p>This product includes GeoLite2 data created by MaxMind, available from
+        <dl class="facts">
+            {% for k, v in info.items %}
+                {% if v and k != 'ip_address' %}
+                    <dt>{% if k == 'isp' %}ISP{% else %}{{ k|capfirst }}{% endif %}</dt>
+                    <dd>{{ v }}</dd>
+                {% endif %}
+            {% endfor %}
+        </dl>
+        <p class="muted mt-4">This product includes GeoLite2 data created by MaxMind, available from
             <a href="https://www.maxmind.com">https://www.maxmind.com</a>.</p>
     {% endif %}
 {% endblock %}

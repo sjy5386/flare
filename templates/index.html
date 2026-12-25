@@ -1,28 +1,93 @@
 {% extends 'common/base.html' %}
-{% load django_bootstrap5 %}
+{% block title %}{% if user.is_authenticated %}Dashboard{% else %}Free subdomains and short URLs{% endif %}{% endblock %}
+{% block hero %}
+    {% if not user.is_authenticated %}
+        <section class="hero mb-5">
+            <div class="container">
+                <div class="hero-copy">
+                    <h1>Free subdomains and short URLs</h1>
+                    <p>Pick a name, point it at your server, and manage its DNS records here.</p>
+                    <form class="inline-form" method="get" action="{% url 'subdomains:search' %}">
+                        <input class="form-control" name="q" maxlength="63" required placeholder="yourname"
+                               aria-label="Subdomain name" autocapitalize="none" autocomplete="off" spellcheck="false">
+                        <button class="btn" type="submit">Search</button>
+                    </form>
+                    {% if domains %}
+                        <p class="hero-domains">Available on {{ domains|join:', ' }}</p>
+                    {% endif %}
+                </div>
+                <svg class="hero-art" viewBox="0 0 440 400" aria-hidden="true">
+                    <defs>
+                        <clipPath id="globe"><circle cx="230" cy="290" r="190"/></clipPath>
+                    </defs>
+                    <circle cx="230" cy="290" r="190" fill="#5b57ff"/>
+                    <path clip-path="url(#globe)" fill="#2a26c4"
+                          d="M300 90c90 90 90 260-40 420h240V90z"/>
+                    <g clip-path="url(#globe)" fill="none" stroke="#a9a7ff" stroke-width="3">
+                        <ellipse cx="230" cy="290" rx="80" ry="190"/>
+                        <ellipse cx="230" cy="290" rx="150" ry="190"/>
+                        <path d="M230 90v400M30 290h400M52 200q178 46 356 0M52 380q178-46 356 0"/>
+                    </g>
+                    <path d="M112 300C120 170 200 80 338 66" fill="none" stroke="#ffd9cf" stroke-width="7"
+                          stroke-linecap="round"/>
+                    <circle cx="112" cy="300" r="13" fill="#fff"/>
+                    <circle cx="350" cy="64" r="44" fill="#ff6b4a" opacity=".35"/>
+                    <circle cx="350" cy="64" r="25" fill="#ff6b4a"/>
+                    <circle cx="343" cy="57" r="9" fill="#ffe3da"/>
+                </svg>
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}
 {% block content %}
     {% if user.is_authenticated %}
-        <h3>Dashboard</h3>
-        <section>
-            <h5>Subdomains ({{ subdomains | length }})</h5>
-        </section>
-        <section>
-            <h5>Contacts ({{ contacts | length }})</h5>
-        </section>
-        <section>
-            <h5>Short URLs ({{ short_urls | length }})</h5>
-        </section>
-    {% else %}
-        <p>Free subdomains and short URLs.</p>
+        <div class="page-head">
+            <h1>Dashboard</h1>
+            <a class="btn btn-primary" href="{% url 'subdomains:search' %}">Find a subdomain</a>
+        </div>
+        <div class="counts">
+            <a href="{% url 'subdomains:list' %}"><strong>{{ subdomain_count }}</strong>subdomain{{ subdomain_count|pluralize }}</a>
+            <a href="{% url 'short_urls:list' %}"><strong>{{ short_url_count }}</strong>short URL{{ short_url_count|pluralize }}</a>
+            <a href="{% url 'contacts:list' %}"><strong>{{ contact_count }}</strong>contact{{ contact_count|pluralize }}</a>
+        </div>
+        {% if subdomains %}
+            <section class="mb-5">
+                <h2>Expiring first</h2>
+                {% include 'subdomains/_table.html' %}
+            </section>
+        {% endif %}
     {% endif %}
-    <h3>Subdomains</h3>
-    <form method="get" action="/subdomains/search">
-        {% bootstrap_form subdomain_form %}
-        {% bootstrap_button button_type="submit" content="Search" %}
-    </form>
-    <h3>Short URLs</h3>
-    <form method="get" action="{% url 'short_urls:create' %}">
-        {% bootstrap_form short_url_form %}
-        {% bootstrap_button button_type="submit" content="Shorten" %}
-    </form>
+    <div class="split">
+        <section>
+            <h2>Shorten a URL</h2>
+            <p>Turn a long link into a short one with a QR code.{% if not user.is_authenticated %} You’ll need to log
+                in.{% endif %}</p>
+            <form class="inline-form" method="get" action="{% url 'short_urls:create' %}">
+                <input class="form-control" type="url" name="long_url" maxlength="2047" required
+                       placeholder="https://example.com/long-link" aria-label="Long URL">
+                <button class="btn btn-primary" type="submit">Shorten</button>
+            </form>
+        </section>
+        {% if user.is_authenticated %}
+            <section>
+                <h2>Check a name</h2>
+                <p>See which domains still have the subdomain you want.</p>
+                <form class="inline-form" method="get" action="{% url 'subdomains:search' %}">
+                    <input class="form-control" name="q" maxlength="63" required placeholder="yourname"
+                           aria-label="Subdomain name" autocapitalize="none" autocomplete="off" spellcheck="false">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </form>
+            </section>
+        {% else %}
+            <section>
+                <h2>Set up a subdomain</h2>
+                <ol class="steps">
+                    <li>Search for an available name.</li>
+                    <li><a href="{% url 'register' %}">Register</a> and add a contact.</li>
+                    <li>Create the subdomain.</li>
+                    <li>Add DNS records to point it at your site.</li>
+                </ol>
+            </section>
+        {% endif %}
+    </div>
 {% endblock %}

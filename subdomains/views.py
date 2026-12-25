@@ -2,6 +2,7 @@ import datetime
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.contrib.messages.views import SuccessMessageMixin
 from django.core.mail import EmailMessage
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy, reverse
@@ -21,7 +22,7 @@ class SubdomainListView(ListView):
     ordering = 'name'
 
     def get_queryset(self):
-        return Subdomain.objects.filter(user=self.request.user).order_by(self.get_ordering())
+        return Subdomain.objects.filter(user=self.request.user).select_related('domain').order_by(self.get_ordering())
 
 
 @method_decorator(require_GET, name='dispatch')
@@ -81,6 +82,7 @@ class SubdomainContactView(FormView):
     success_url = reverse_lazy('subdomains:contact')
     extra_context = {
         'title': 'Contact the subdomain owner',
+        'submit': 'Send message',
     }
 
     def get_initial(self):
@@ -113,16 +115,23 @@ class SubdomainContactView(FormView):
                 to=recipient_list,
                 reply_to=[form.cleaned_data.get('your_email')]
             ).send(fail_silently=True)
+            messages.success(self.request, f'Your message to the owner of {subdomain_name} was submitted.')
+        else:
+            form.add_error('subdomain_name', 'Enter the full name, including the domain.')
+            return self.form_invalid(form)
         return super(SubdomainContactView, self).form_valid(form)
 
 
 @method_decorator(login_required, name='dispatch')
-class SubdomainCreateView(CreateView):
+class SubdomainCreateView(SuccessMessageMixin, CreateView):
+    success_message = '%(name)s.%(domain)s is yours. Add a DNS record to point it somewhere.'
     template_name = 'objects/object_form.html'
     success_url = reverse_lazy('subdomains:list')
     form_class = SubdomainForm
     extra_context = {
-        'title': 'Create a new subdomain',
+        'title': 'Create a subdomain',
+        'description': 'Subdomains last 90 days. You can renew them at any time.',
+        'submit': 'Create subdomain',
     }
 
     def get(self, request, *args, **kwargs):
@@ -162,14 +171,23 @@ class SubdomainDetailView(RestDetailView):
         object_id = self.kwargs['id']
         return f'/api/subdomains/{object_id}/'
 
+    def get_links(self) -> list[dict[str, str]]:
+        return [{
+            'label': 'Manage DNS',
+            'url': reverse('dns_records:list', kwargs={'subdomain_id': self.kwargs['id']}),
+        }]
+
 
 @method_decorator(login_required, name='dispatch')
-class SubdomainUpdateView(UpdateView):
+class SubdomainUpdateView(SuccessMessageMixin, UpdateView):
+    success_message = '%(name)s.%(domain)s was saved and renewed for 90 days.'
     template_name = 'objects/object_form.html'
     form_class = SubdomainForm
     success_url = reverse_lazy('subdomains:list')
     extra_context = {
-        'title': 'Update a subdomain',
+        'title': 'Edit subdomain',
+        'description': 'Saving also renews the subdomain for 90 days from today.',
+        'submit': 'Save and renew',
     }
 
     def get_form_kwargs(self):
@@ -183,12 +201,17 @@ class SubdomainUpdateView(UpdateView):
     def form_valid(self, form):
         subdomain = form.save(commit=False)
         subdomain.expiry = datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(days=90)
+        subdomain.registrant = form.cleaned_data['registrant']
+        subdomain.admin = form.cleaned_data['admin']
+        subdomain.tech = form.cleaned_data['tech']
+        subdomain.billing = form.cleaned_data['billing']
         subdomain.save()
         return super(SubdomainUpdateView, self).form_valid(form)
 
 
 @method_decorator(login_required, name='dispatch')
-class SubdomainDeleteView(DeleteView):
+class SubdomainDeleteView(SuccessMessageMixin, DeleteView):
+    success_message = 'The subdomain was deleted.'
     template_name = 'objects/object_confirm_delete.html'
     success_url = reverse_lazy('subdomains:list')
     extra_context = {

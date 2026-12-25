@@ -1,11 +1,13 @@
 {% extends 'common/base.html' %}
-{% load django_bootstrap5 %}
+{% block title %}Create a DNS record{% endblock %}
 {% block content %}
-    <h3>Create a new dns record</h3>
-    <form method="post">
-        {% csrf_token %}
-        {% bootstrap_form form %}
-        <p>My IP address: {{ remote_ip_address }}</p>
-        {% bootstrap_button button_type="submit" content="Create" %}
-    </form>
+    <div class="form-page">
+        <div class="page-head">
+            <div>
+                <h1>Create a DNS record</h1>
+                <p>For {{ subdomain }}</p>
+            </div>
+        </div>
+        {% include 'records/_dns_record_form.html' with submit='Create record' %}
+    </div>
 {% endblock %}

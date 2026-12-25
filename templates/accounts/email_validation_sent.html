@@ -1,6 +1,9 @@
 {% extends 'common/base.html' %}
+{% block title %}Check your email{% endblock %}
 {% block content %}
-    <h4>Email Validation Sent</h4>
-    <p>An email validation was sent{% if email %} to <code>{{ email }}</code>{% endif %}.</p>
-    <p>Click the link sent to finish the authentication process.</p>
+    <div class="auth-page">
+        <h1>Check your email</h1>
+        <p>We sent a validation link{% if email %} to <strong>{{ email }}</strong>{% endif %}. Open it to finish logging
+            in.</p>
+    </div>
 {% endblock %}

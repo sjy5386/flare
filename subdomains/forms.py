@@ -12,11 +12,6 @@ class SubdomainSearchForm(forms.Form):
     hide_unavailable = forms.BooleanField(required=False)
 
 
-class SubdomainSearchLiteForm(SubdomainSearchForm):
-    domain = None
-    hide_unavailable = None
-
-
 class SubdomainWhoisForm(forms.Form):
     q = forms.CharField(label='Subdomain Name')
 
@@ -36,11 +31,15 @@ class SubdomainForm(forms.ModelForm):
     def __init__(self, user, *args, **kwargs):
         super(SubdomainForm, self).__init__(*args, **kwargs)
         contact_queryset = Contact.objects.filter(user=user)
-        self.fields['registrant'] = forms.ModelChoiceField(queryset=contact_queryset)
-        self.fields['admin'] = forms.ModelChoiceField(queryset=contact_queryset)
-        self.fields['tech'] = forms.ModelChoiceField(queryset=contact_queryset)
-        self.fields['billing'] = forms.ModelChoiceField(queryset=contact_queryset)
+        contacts = list(contact_queryset[:2])
+        for role in ('registrant', 'admin', 'tech', 'billing'):
+            # Keep the current contact when editing; preselect the only one when creating.
+            initial = getattr(self.instance, f'{role}_id') or (contacts[0].id if len(contacts) == 1 else None)
+            self.fields[role] = forms.ModelChoiceField(queryset=contact_queryset, initial=initial)
 
     class Meta:
         model = Subdomain
         fields = ['name', 'domain', 'is_private']
+        labels = {
+            'is_private': 'Hide contact details in WHOIS',
+        }

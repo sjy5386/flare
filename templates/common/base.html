@@ -1,10 +1,11 @@
-{% load django_bootstrap5 %}
+{% load django_bootstrap5 static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{{ site_name }}</title>
+    <title>{% block title %}{% if title %}{{ title }}{% endif %}{% endblock %} | {{ site_name }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <meta property="og:title" content="{{ site_name }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://{{ site_domain_name }}">
@@ -12,32 +13,39 @@
     <meta name="description" property="og:description" content="Free subdomains and short URLs.">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="{{ site_name }}">
+    <script>
+        (() => {
+            const dark = matchMedia('(prefers-color-scheme: dark)');
+            const apply = () => document.documentElement.dataset.bsTheme = dark.matches ? 'dark' : 'light';
+            dark.addEventListener('change', apply);
+            apply();
+        })();
+    </script>
     {% bootstrap_css %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/instrument-sans@5.2.8/index.css">
+    <link rel="stylesheet" href="{% static 'flare/flare.css' %}">
 </head>
 <body>
-<header class="pt-3">
+<a class="visually-hidden-focusable" href="#content">Skip to content</a>
+<header class="site-header">
     <div class="container">
         {% include "common/header.html" %}
     </div>
 </header>
-<nav class="border shadow-sm my-3">
+<main id="content">
+    {% block hero %}{% endblock %}
     <div class="container">
-        {% include "common/nav.html" %}
-    </div>
-</nav>
-<main>
-    <div class="container">
-        <section class="messages">
-            {% include "common/alert.html" %}
-        </section>
+        {% include "common/alert.html" %}
         {% block content %}
         {% endblock %}
     </div>
 </main>
-<footer>
+<footer class="site-footer">
     <div class="container">
         {% include "common/footer.html" %}
     </div>
 </footer>
+{% block scripts %}{% endblock %}
+<script src="{% static 'flare/flare.js' %}"></script>
 </body>
 </html>

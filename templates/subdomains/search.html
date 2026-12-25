@@ -1,34 +1,69 @@
 {% extends 'common/base.html' %}
 {% load django_bootstrap5 %}
+{% block title %}Find a subdomain{% endblock %}
 {% block content %}
-    <h3>Search subdomains</h3>
+    <div class="page-head"><h1>Find a subdomain</h1></div>
     <form method="get">
-        {% bootstrap_form form %}
-        {% bootstrap_button button_type="submit" content="Search" %}
+        <label class="form-label" for="id_q">Name</label>
+        <div class="inline-form mb-3">
+            <input class="form-control" id="id_q" name="q" value="{{ form.initial.q }}" maxlength="63" required
+                   placeholder="yourname" autocapitalize="none" autocomplete="off" spellcheck="false"
+                   aria-describedby="q-help">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+        <p class="muted" id="q-help">3 to 63 letters, numbers or hyphens.</p>
+        <fieldset class="choices">
+            <legend class="form-label">Domains</legend>
+            {% for choice in form.domain %}
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="domain" id="{{ choice.id_for_label }}"
+                           value="{{ choice.data.value }}" {% if choice.data.selected %}checked{% endif %}>
+                    <label class="form-check-label" for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>
+                </div>
+            {% endfor %}
+        </fieldset>
+        {% bootstrap_field form.hide_unavailable %}
     </form>
-    <table class="table">
-        <thead>
-        <tr>
-            <th scope="col">Subdomain</th>
-            <th scope="col">Is Available</th>
-            <th scope="col">Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for k, v in results.items %}
-            <tr>
-                <td><a href="//{{ k.0 }}.{{ k.1 }}"><strong>{{ k.0 }}</strong>.{{ k.1 }}</a></td>
-                <td class="{% if is_available %}text-success{% else %}text-danger{% endif %}">{{ v }}</td>
-                <td>
-                    {% if v %}
-                        <a class="btn btn-primary"
-                           href="{% url 'subdomains:create' %}?name={{ k.0 }}&domain={{ k.1.id }}">Create</a>
-                    {% else %}
-                        <a class="btn btn-info" href="{% url 'subdomains:whois' %}?q={{ k.0 }}.{{ k.1 }}">WHOIS</a>
-                    {% endif %}
-                </td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+    {% if request.GET.q %}
+        <section class="section" aria-label="Results">
+            {% if results %}
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th scope="col">Subdomain</th>
+                        <th scope="col">Status</th>
+                        <th scope="col"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for k, v in results.items %}
+                        <tr>
+                            <td class="cell-main">{{ k.0 }}<span class="muted fw-normal">.{{ k.1 }}</span></td>
+                            <td data-label="Status">
+                                {% if v %}
+                                    <span class="tag tag-ok">Available</span>
+                                {% else %}
+                                    <span class="tag">Unavailable</span>
+                                {% endif %}
+                            </td>
+                            <td class="cell-actions">
+                                {% if v %}
+                                    <a class="btn btn-primary btn-sm"
+                                       href="{% url 'subdomains:create' %}?name={{ k.0|urlencode }}&domain={{ k.1.id }}">Create</a>
+                                {% else %}
+                                    <a class="btn btn-quiet btn-sm"
+                                       href="{% url 'subdomains:whois' %}?q={{ k.0|urlencode }}.{{ k.1 }}">WHOIS</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty">
+                    <p>No available matches for “{{ request.GET.q }}”. Try another name or more domains.</p>
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
 {% endblock %}

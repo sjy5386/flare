@@ -1,5 +1,8 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404
+from django.contrib.messages.views import SuccessMessageMixin
+from django.db.models import RestrictedError
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
 from django.views.generic import CreateView, UpdateView, DeleteView
@@ -13,15 +16,20 @@ from .models import Contact
 class ContactListView(RestListView):
     title = 'Contacts'
     url = '/api/contacts/'
+    description = 'Every subdomain needs a contact for its WHOIS record.'
+    empty = 'No contacts yet. Create one before you create a subdomain.'
+    columns = ('name', 'organization', 'email', 'phone', 'country')
 
 
 @method_decorator(login_required, name='dispatch')
-class ContactCreateView(CreateView):
+class ContactCreateView(SuccessMessageMixin, CreateView):
+    success_message = '%(name)s was added to your contacts.'
     template_name = 'objects/object_form.html'
     form_class = ContactForm
     success_url = reverse_lazy('contacts:list')
     extra_context = {
-        'title': 'Create a new contact',
+        'title': 'Create a contact',
+        'submit': 'Create contact',
     }
 
     def form_valid(self, form):
@@ -41,12 +49,13 @@ class ContactDetailView(RestDetailView):
 
 
 @method_decorator(login_required, name='dispatch')
-class ContactUpdateView(UpdateView):
+class ContactUpdateView(SuccessMessageMixin, UpdateView):
+    success_message = '%(name)s was saved.'
     template_name = 'objects/object_form.html'
     form_class = ContactForm
     success_url = reverse_lazy('contacts:list')
     extra_context = {
-        'title': 'Update a contact',
+        'title': 'Edit contact',
     }
 
     def get_object(self, queryset=None):
@@ -54,7 +63,8 @@ class ContactUpdateView(UpdateView):
 
 
 @method_decorator(login_required, name='dispatch')
-class ContactDeleteView(DeleteView):
+class ContactDeleteView(SuccessMessageMixin, DeleteView):
+    success_message = 'The contact was deleted.'
     template_name = 'objects/object_confirm_delete.html'
     success_url = reverse_lazy('contacts:list')
     extra_context = {
@@ -63,3 +73,10 @@ class ContactDeleteView(DeleteView):
 
     def get_object(self, queryset=None):
         return get_object_or_404(Contact, uuid=self.kwargs['id'], user=self.request.user)
+
+    def form_valid(self, form):
+        try:
+            return super(ContactDeleteView, self).form_valid(form)
+        except RestrictedError:
+            messages.error(self.request, f'{self.object} is still used by a subdomain, so it can’t be deleted.')
+            return redirect('contacts:list')

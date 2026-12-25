@@ -1,11 +1,21 @@
 {% extends 'common/base.html' %}
 {% load django_bootstrap5 %}
+{% block title %}Unregister{% endblock %}
 {% block content %}
-    <h3>Unregister</h3>
-    <form method="post">
-        {% csrf_token %}
-        <p>Are you sure you want to unregister?</p>
-        {% bootstrap_form form %}
-        {% bootstrap_button button_type="submit" content="Unregister" %}
-    </form>
+    <div class="form-page">
+        <div class="page-head">
+            <div>
+                <h1>Unregister</h1>
+                <p>This deactivates your account and you won’t be able to log in. Enter your password to confirm.</p>
+            </div>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            {% bootstrap_form form %}
+            <div class="actions mt-4">
+                <button class="btn btn-danger" type="submit">Unregister</button>
+                <a class="btn btn-quiet" href="{% url 'profile' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
 {% endblock %}

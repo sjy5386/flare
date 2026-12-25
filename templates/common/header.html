@@ -1,10 +1,16 @@
-<div class="d-flex justify-content-between">
-    <h3><a class="text-decoration-none text-black" href="{% url 'index' %}">{{ site_name }}</a></h3>
-    <div>
-        {% if user.is_authenticated %}
-            <a class="text-decoration-none text-black" href="{% url 'profile' %}">{{ user.username }}</a>
-        {% else %}
-            <a class="text-decoration-none text-black" href="{% url 'login' %}">Login</a>
-        {% endif %}
-    </div>
+<a class="brand" href="{% url 'index' %}">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+        <circle cx="15" cy="17" r="11.5"/>
+        <path d="M15 5.5c-7 6.5-7 16.5 0 23M15 5.5c7 6.5 7 16.5 0 23M3.5 17h23"/>
+        <circle cx="25.5" cy="6.5" r="5" fill="#ff6b4a" stroke="none"/>
+    </svg>
+    {{ site_name }}
+</a>
+{% include "common/nav.html" %}
+<div class="account">
+    {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}">{{ user.username }}</a>
+    {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+    {% endif %}
 </div>
