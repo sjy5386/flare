@@ -3,6 +3,7 @@ import os
 from django.core.cache import cache
 from django.http import HttpRequest, HttpResponse, Http404
 from django.shortcuts import render
+from django.utils import timezone
 from django.views.decorators.cache import cache_page
 from django.views.decorators.http import require_GET
 
@@ -19,8 +20,14 @@ from subdomains.models import Subdomain
 def index(request: HttpRequest) -> HttpResponse:
     if request.user.is_authenticated:
         subdomains = Subdomain.objects.filter(user=request.user)
+        now = timezone.now()
+        # Expired subdomains stay around, so list them last or they would hide the ones about to expire.
+        expiring_first = [
+            *subdomains.filter(expiry__gte=now).select_related('domain').order_by('expiry')[:5],
+            *subdomains.filter(expiry__lt=now).select_related('domain').order_by('-expiry')[:5],
+        ][:5]
         context = {
-            'subdomains': subdomains.select_related('domain').order_by('expiry')[:5],
+            'subdomains': expiring_first,
             'subdomain_count': subdomains.count(),
             'contact_count': Contact.objects.filter(user=request.user).count(),
             'short_url_count': ShortUrl.objects.filter(user=request.user).count(),

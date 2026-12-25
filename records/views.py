@@ -139,10 +139,17 @@ class DnsRecordUpdateView(SuccessMessageMixin, FormView):
 
     def form_valid(self, form):
         provider = get_dns_record_provider(self.subdomain.domain)
+        values = form.cleaned_data
+        # The form leaves out fields the record type doesn't use, but providers may have set them,
+        # e.g. protocol for a TXT record named _acme-challenge. Keep what is stored.
+        values.update(service=self.record.service, protocol=self.record.protocol)
+        for field in ('priority', 'weight', 'port'):
+            if field not in form.data:
+                values[field] = getattr(self.record, field)
         try:
-            Record.update_dns_record(provider, self.subdomain, self.record.id, **form.cleaned_data)
+            Record.update_dns_record(provider, self.subdomain, self.record.id, **values)
         except DnsRecordBadRequestError:
-            form.add_error(None, _('The name, type, service and protocol can’t be changed.'))
+            form.add_error(None, _('The name and type can’t be changed.'))
             return self.form_invalid(form)
         return super(DnsRecordUpdateView, self).form_valid(form)
 

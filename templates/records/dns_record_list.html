@@ -33,7 +33,7 @@
                     </td>
                     <td data-label="{% translate 'Type' %}"><span class="tag">{{ record.type }}</span></td>
                     <td data-label="{% translate 'Data' %}"><span class="mono">{{ record.data }}</span></td>
-                    <td data-label="{% translate 'TTL' %}">{{ record.ttl }}</td>
+                    <td class="text-nowrap" data-label="{% translate 'TTL' %}">{{ record.ttl }}</td>
                     <td class="cell-actions">
                         <a class="btn btn-quiet btn-sm"
                            href="{% url 'dns_records:update' subdomain.uuid record.uuid %}">{% translate 'Edit' %}</a>

@@ -12,7 +12,7 @@
         created_at: 'Created', updated_at: 'Updated', full_name: 'Full name', short: 'Back half',
     };
     const TECHNICAL = key => key === 'uuid' || key.endsWith('_uuid') || key === 'created_at' || key === 'updated_at';
-    const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+    const DATE_KEYS = ['created_at', 'updated_at', 'expiry'];
 
     const el = (tag, props = {}, ...children) => {
         const node = Object.assign(document.createElement(tag), props);
@@ -36,7 +36,7 @@
     const renderValue = (key, value, {withTime = false, clip = false} = {}) => {
         if (value === null || value === undefined || value === '') return el('span', {className: 'muted', textContent: '—'});
         if (typeof value === 'boolean') return document.createTextNode(t(value ? 'On' : 'Off'));
-        if (typeof value === 'string' && ISO_DATE.test(value)) {
+        if (DATE_KEYS.includes(key)) {
             return el('time', {dateTime: value, textContent: formatDate(value, withTime)});
         }
         if (key.endsWith('_contact_uuid')) {

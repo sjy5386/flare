@@ -1,4 +1,5 @@
 import datetime
+from unittest import mock
 
 from django.core.exceptions import ValidationError
 from django.test import TestCase
@@ -80,3 +81,56 @@ class SubdomainPageTest(TestCase):
             'name': 'other', 'ttl': 3600, 'type': 'A', 'target': '203.0.113.10',
         })
         self.assertFormError(response.context['form'], 'name', 'The name must end with blog.')
+
+    def test_dashboard_lists_expired_subdomains_last(self):
+        contacts = dict.fromkeys(('registrant', 'admin', 'tech', 'billing'), self.contact)
+        for days in range(1, 6):
+            get_mock_subdomains(user=self.user, name=f'expired{days}', domain=self.domain,
+                                expiry=timezone.now() - datetime.timedelta(days=days), **contacts)
+        subdomains = self.client.get(reverse('index')).context['subdomains']
+        self.assertEqual(['blog', 'expired1', 'expired2', 'expired3', 'expired4'], [x.name for x in subdomains])
+
+    def test_dns_record_update_keeps_fields_missing_from_form(self):
+        from records.models import Record
+
+        record = Record.objects.create(
+            subdomain_name='blog', domain=self.domain, name='blog', type='TXT', target='token',
+            protocol='_acme-challenge', priority=0, weight=0, port=0,
+        )
+        url = reverse('dns_records:update', kwargs={'subdomain_id': self.subdomain.uuid, 'id': record.uuid})
+        with mock.patch('records.views.get_dns_record_provider') as get_provider:
+            get_provider.return_value.list_dns_records.return_value = []
+            response = self.client.post(url, {'name': 'blog', 'ttl': 300, 'type': 'TXT', 'target': 'new-token'})
+            sent = get_provider.return_value.update_dns_record.call_args.kwargs
+        self.assertEqual(302, response.status_code)
+        self.assertEqual('_acme-challenge', sent['protocol'])
+        record.refresh_from_db()
+        self.assertEqual((300, 'new-token'), (record.ttl, record.target))
+        self.assertEqual(('_acme-challenge', 0, 0, 0), (record.protocol, record.priority, record.weight, record.port))
+
+    def test_dns_record_update_saves_submitted_priority(self):
+        from records.models import Record
+
+        record = Record.objects.create(
+            subdomain_name='blog', domain=self.domain, name='blog', type='MX', target='mail.example.com.', priority=10,
+        )
+        url = reverse('dns_records:update', kwargs={'subdomain_id': self.subdomain.uuid, 'id': record.uuid})
+        with mock.patch('records.views.get_dns_record_provider'):
+            self.client.post(url, {
+                'name': 'blog', 'ttl': 300, 'type': 'MX', 'target': 'mail.example.com.', 'priority': 20,
+            })
+        record.refresh_from_db()
+        self.assertEqual(20, record.priority)
+
+    def test_contact_owner_reports_whether_message_was_sent(self):
+        data = {
+            'subdomain_name': 'blog.example.com', 'contacts': 'admin', 'your_name': 'Carol',
+            'your_email': 'carol@example.com', 'subject': 'Hello', 'message': 'Keep this text',
+        }
+        with mock.patch('subdomains.views.EmailMessage.send', return_value=0):
+            response = self.client.post(reverse('subdomains:contact'), data, follow=True)
+        self.assertContains(response, 'Your message wasn’t sent.')
+        self.assertContains(response, 'Keep this text')
+        self.assertNotContains(response, 'was submitted')
+        response = self.client.post(reverse('subdomains:contact'), data, follow=True)
+        self.assertContains(response, 'was submitted')

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 02:00+0000\n"
+"POT-Creation-Date: 2026-12-25 02:28+0000\n"
 "PO-Revision-Date: 2026-12-25 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
@@ -327,8 +327,8 @@ msgstr "DNS 레코드 상세"
 msgid "The %(type)s record was saved."
 msgstr "%(type)s 레코드를 저장했습니다."
 
-msgid "The name, type, service and protocol can’t be changed."
-msgstr "이름, 유형, 서비스, 프로토콜은 변경할 수 없습니다."
+msgid "The name and type can’t be changed."
+msgstr "이름과 유형은 변경할 수 없습니다."
 
 msgid "The record was deleted."
 msgstr "레코드를 삭제했습니다."
@@ -433,6 +433,9 @@ msgstr "서브도메인 소유자에게 문의"
 
 msgid "Send message"
 msgstr "메시지 보내기"
+
+msgid "Your message wasn’t sent. Try again in a moment."
+msgstr "메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요."
 
 #, python-format
 msgid "Your message to the owner of %(subdomain)s was submitted."

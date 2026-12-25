@@ -110,12 +110,15 @@ class SubdomainContactView(FormView):
             if 'billing' in contacts:
                 recipient_list.add(subdomain.billing.email)
             recipient_list = list(recipient_list)
-            EmailMessage(
+            sent = EmailMessage(
                 subject=form.cleaned_data.get('subject'),
                 body=form.cleaned_data.get('message'),
                 to=recipient_list,
                 reply_to=[form.cleaned_data.get('your_email')]
             ).send(fail_silently=True)
+            if not sent:
+                form.add_error(None, _('Your message wasn’t sent. Try again in a moment.'))
+                return self.form_invalid(form)
             messages.success(self.request, gettext(
                 'Your message to the owner of %(subdomain)s was submitted.') % {'subdomain': subdomain_name})
         else:
