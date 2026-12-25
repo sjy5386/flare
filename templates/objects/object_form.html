@@ -1,5 +1,5 @@
 {% extends 'common/base.html' %}
-{% load django_bootstrap5 %}
+{% load django_bootstrap5 i18n %}
 {% block content %}
     <div class="form-page">
         <div class="page-head">
@@ -12,9 +12,9 @@
             {% csrf_token %}
             {% bootstrap_form form %}
             <div class="actions mt-4">
-                <button class="btn btn-primary" type="submit">{{ submit|default:'Save' }}</button>
+                <button class="btn btn-primary" type="submit">{{ submit|default:_('Save') }}</button>
                 {% if user.is_authenticated and request.resolver_match.app_name != 'reports' %}
-                    <a class="btn btn-quiet" href="..">Cancel</a>
+                    <a class="btn btn-quiet" href="..">{% translate 'Cancel' %}</a>
                 {% endif %}
             </div>
         </form>

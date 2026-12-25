@@ -1,6 +1,11 @@
 (() => {
     'use strict';
 
+    /* Translations come from base/templates/context_processors.py; English is the key. */
+    const STRINGS = JSON.parse(document.getElementById('js-strings').textContent);
+    const t = text => STRINGS[text] ?? text;
+    const LOCALE = document.documentElement.lang;
+
     const LABELS = {
         uuid: 'UUID', ttl: 'TTL', url: 'URL', long_url: 'Destination', short_url: 'Short URL',
         is_private: 'WHOIS privacy', state_province: 'State/Province', expiry: 'Expires',
@@ -16,21 +21,21 @@
     };
 
     const labelFor = key => {
-        if (LABELS[key]) return LABELS[key];
+        if (LABELS[key]) return t(LABELS[key]);
         const words = key.replace(/_uuid$/, ' UUID').replaceAll('_', ' ');
-        return words.charAt(0).toUpperCase() + words.slice(1);
+        return t(words.charAt(0).toUpperCase() + words.slice(1));
     };
 
     const isWebUrl = value => typeof value === 'string' && /^https?:\/\//i.test(value) && URL.canParse(value);
 
-    const copyButton = () => el('button', {type: 'button', className: 'btn btn-quiet btn-sm', textContent: 'Copy'});
+    const copyButton = () => el('button', {type: 'button', className: 'btn btn-quiet btn-sm', textContent: t('Copy')});
 
-    const formatDate = (value, withTime) => new Date(value).toLocaleString(undefined,
+    const formatDate = (value, withTime) => new Date(value).toLocaleString(LOCALE,
         withTime ? {dateStyle: 'medium', timeStyle: 'short'} : {dateStyle: 'medium'});
 
     const renderValue = (key, value, {withTime = false, clip = false} = {}) => {
         if (value === null || value === undefined || value === '') return el('span', {className: 'muted', textContent: '—'});
-        if (typeof value === 'boolean') return document.createTextNode(value ? 'On' : 'Off');
+        if (typeof value === 'boolean') return document.createTextNode(t(value ? 'On' : 'Off'));
         if (typeof value === 'string' && ISO_DATE.test(value)) {
             return el('time', {dateTime: value, textContent: formatDate(value, withTime)});
         }
@@ -49,8 +54,8 @@
     const load = async url => {
         const response = await fetch(url, {headers: {Accept: 'application/json'}});
         if (response.status === 401 || response.status === 403) throw Object.assign(new Error(), {login: true});
-        if (response.status === 404) throw new Error('This item doesn’t exist, or it isn’t yours.');
-        if (!response.ok) throw new Error('This didn’t load. Try again in a moment.');
+        if (response.status === 404) throw new Error(t('This item doesn’t exist, or it isn’t yours.'));
+        if (!response.ok) throw new Error(t('This didn’t load. Try again in a moment.'));
         return response.json();
     };
 
@@ -59,14 +64,14 @@
         if (error.login) {
             const next = encodeURIComponent(location.pathname);
             root.replaceChildren(el('div', {className: 'empty'},
-                el('p', {textContent: 'Log in to see this page.'}),
-                el('a', {className: 'btn btn-primary', href: `${root.dataset.login}?next=${next}`, textContent: 'Log in'})));
+                el('p', {textContent: t('Log in to see this page.')}),
+                el('a', {className: 'btn btn-primary', href: `${root.dataset.login}?next=${next}`, textContent: t('Log in')})));
             return;
         }
-        const button = el('button', {type: 'button', className: 'btn btn-quiet', textContent: 'Try again'});
+        const button = el('button', {type: 'button', className: 'btn btn-quiet', textContent: t('Try again')});
         button.addEventListener('click', retry);
         root.replaceChildren(el('div', {className: 'empty'},
-            el('p', {textContent: error instanceof TypeError ? 'This didn’t load. Check your connection.' : error.message}), button));
+            el('p', {textContent: error instanceof TypeError ? t('This didn’t load. Check your connection.') : error.message}), button));
     };
 
     /* Copy buttons: data-copy holds the text, data-copy-from a selector to read it from. */
@@ -77,10 +82,10 @@
         const label = button.dataset.label ??= button.textContent;
         try {
             await navigator.clipboard.writeText(text);
-            button.textContent = 'Copied';
+            button.textContent = t('Copied');
         } catch (error) {
             console.error(error);
-            button.textContent = 'Couldn’t copy';
+            button.textContent = t('Couldn’t copy');
         }
         setTimeout(() => button.textContent = label, 1600);
     });
@@ -100,7 +105,7 @@
             const td = el('td', {className: index === 0 ? 'cell-main' : ''});
             if (index > 0) td.dataset.label = labelFor(key);
             if (index === 0 && detail && row.uuid) {
-                td.append(el('a', {href: `./${row.uuid}/`, textContent: row[key] || 'Untitled'}));
+                td.append(el('a', {href: `./${row.uuid}/`, textContent: row[key] || t('Untitled')}));
             } else if (key === 'short_url') {
                 const button = copyButton();
                 button.dataset.copy = row[key];
@@ -132,9 +137,10 @@
                     };
                     const size = Number(new URL(data.next ?? data.previous).searchParams.get('limit')) || rows.length;
                     listRoot.append(el('div', {className: 'pager'},
-                        button('Previous', data.previous, Math.max(0, offset - size)),
-                        el('span', {className: 'muted', textContent: `${offset + 1}–${offset + rows.length} of ${data.count}`}),
-                        button('Next', data.next, offset + size)));
+                        button(t('Previous'), data.previous, Math.max(0, offset - size)),
+                        el('span', {className: 'muted', textContent: t('{first}–{last} of {total}')
+                            .replace('{first}', offset + 1).replace('{last}', offset + rows.length).replace('{total}', data.count)}),
+                        button(t('Next'), data.next, offset + size)));
                 }
             } catch (error) {
                 showError(listRoot, error, () => show(offset));
@@ -163,7 +169,7 @@
                 if (data.short_url) {
                     const button = copyButton();
                     button.dataset.copy = data.short_url;
-                    button.textContent = 'Copy short URL';
+                    button.textContent = t('Copy short URL');
                     if (window.QRCode) {
                         const qr = el('div', {className: 'qr'});
                         new QRCode(qr, {text: data.short_url, width: 176, height: 176});
@@ -172,7 +178,7 @@
                     detailRoot.append(el('p', {}, button));
                 }
                 detailRoot.append(facts(entries.filter(([key]) => !TECHNICAL(key))),
-                    el('h2', {className: 'section', textContent: 'Record details'}),
+                    el('h2', {className: 'section', textContent: t('Record details')}),
                     facts(entries.filter(([key]) => TECHNICAL(key))));
             } catch (error) {
                 showError(detailRoot, error, show);

@@ -1,4 +1,5 @@
 {% extends 'common/base.html' %}
+{% load i18n %}
 {% block content %}
     <div class="page-head">
         <div>
@@ -6,12 +7,12 @@
             {% if description %}<p>{{ description }}</p>{% endif %}
         </div>
         {% if create %}
-            <a class="btn btn-primary" href="./create/">Create</a>
+            <a class="btn btn-primary" href="./create/">{% translate 'Create' %}</a>
         {% endif %}
     </div>
     <div data-list="{{ url }}" data-empty="{{ empty }}" data-login="{% url 'login' %}"
          {% if detail %}data-detail="1"{% endif %} aria-live="polite" aria-busy="true">
-        <p class="muted">Loading…</p>
+        <p class="muted">{% translate 'Loading…' %}</p>
     </div>
     {{ columns|json_script:'list-columns' }}
 {% endblock %}

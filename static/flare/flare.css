@@ -208,6 +208,32 @@ h2 {
     margin-right: auto;
 }
 
+/* Korean reads better when lines break between words. */
+:lang(ko) {
+    word-break: keep-all;
+}
+
+.language {
+    display: flex;
+    gap: .25rem;
+}
+
+.language button {
+    padding: 0 .4rem;
+    border: 0;
+    background: none;
+    color: inherit;
+}
+
+.language button:hover,
+.language button[aria-current] {
+    color: var(--bs-body-color);
+}
+
+.language button[aria-current] {
+    font-weight: 600;
+}
+
 /* Page scaffolding */
 
 .page-head {

@@ -1,3 +1,4 @@
+{% load i18n %}
 <a class="brand" href="{% url 'index' %}">
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
         <circle cx="15" cy="17" r="11.5"/>
@@ -11,6 +12,6 @@
     {% if user.is_authenticated %}
         <a href="{% url 'profile' %}">{{ user.username }}</a>
     {% else %}
-        <a href="{% url 'login' %}">Log in</a>
+        <a href="{% url 'login' %}">{% translate 'Log in' %}</a>
     {% endif %}
 </div>

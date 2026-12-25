@@ -1,15 +1,15 @@
 {% extends 'common/base.html' %}
-{% load django_bootstrap5 %}
+{% load django_bootstrap5 i18n %}
 {% block content %}
     <div class="form-page">
         <div class="page-head"><h1>{{ title }}</h1></div>
         <form method="post">
             {% csrf_token %}
-            <p>Delete <strong>{{ object }}</strong>? This can’t be undone.</p>
+            <p>{% blocktranslate trimmed %}Delete <strong>{{ object }}</strong>? This can’t be undone.{% endblocktranslate %}</p>
             {% bootstrap_form form %}
             <div class="actions mt-4">
-                <button class="btn btn-danger" type="submit">Delete</button>
-                <a class="btn btn-quiet" href="../../">Cancel</a>
+                <button class="btn btn-danger" type="submit">{% translate 'Delete' %}</button>
+                <a class="btn btn-quiet" href="../../">{% translate 'Cancel' %}</a>
             </div>
         </form>
     </div>

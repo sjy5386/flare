@@ -101,6 +101,7 @@ TEMPLATES = [
 
                 'base.templates.context_processors.site_name',
                 'base.templates.context_processors.remote_ip_address',
+                'base.templates.context_processors.js_strings',
             ],
         },
     },
@@ -161,6 +162,8 @@ LANGUAGES = (
 TIME_ZONE = 'UTC'
 
 USE_I18N = True
+
+LOCALE_PATHS = [BASE_DIR / 'locale']
 
 USE_TZ = True
 

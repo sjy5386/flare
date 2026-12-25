@@ -32,6 +32,7 @@ urlpatterns = [
     path('api/', include('apis.urls')),
     path('contacts/', include('contacts.urls')),
     path('domains/', include('domains.urls')),
+    path('i18n/', include('django.conf.urls.i18n')),
     path('dynamic-dns/', include('dynamic_dns.urls')),
     path('reports/', include('reports.urls')),
     path('short-urls/', include('shorturls.urls')),

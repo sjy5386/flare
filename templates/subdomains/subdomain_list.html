@@ -1,19 +1,20 @@
 {% extends 'common/base.html' %}
-{% block title %}Subdomains{% endblock %}
+{% load i18n %}
+{% block title %}{% translate 'Subdomains' %}{% endblock %}
 {% block content %}
     <div class="page-head">
-        <h1>Subdomains</h1>
+        <h1>{% translate 'Subdomains' %}</h1>
         <div class="actions">
-            <a class="btn btn-quiet" href="{% url 'contacts:list' %}">Contacts</a>
-            <a class="btn btn-primary" href="{% url 'subdomains:search' %}">Find a subdomain</a>
+            <a class="btn btn-quiet" href="{% url 'contacts:list' %}">{% translate 'Contacts' %}</a>
+            <a class="btn btn-primary" href="{% url 'subdomains:search' %}">{% translate 'Find a subdomain' %}</a>
         </div>
     </div>
     {% if object_list %}
         {% include 'subdomains/_table.html' with subdomains=object_list %}
     {% else %}
         <div class="empty">
-            <p>You don’t have any subdomains yet. Search for a name to claim your first one.</p>
-            <a class="btn btn-primary" href="{% url 'subdomains:search' %}">Find a subdomain</a>
+            <p>{% translate 'You don’t have any subdomains yet. Search for a name to claim your first one.' %}</p>
+            <a class="btn btn-primary" href="{% url 'subdomains:search' %}">{% translate 'Find a subdomain' %}</a>
         </div>
     {% endif %}
 {% endblock %}

@@ -1,18 +1,19 @@
 {% extends 'common/base.html' %}
+{% load i18n %}
 {% block content %}
-    <a class="back" href="..">← Back to list</a>
+    <a class="back" href="..">← {% translate 'Back to list' %}</a>
     <div class="page-head">
         <h1 id="detail-title">{{ title }}</h1>
         <div class="actions">
             {% for link in links %}
                 <a class="btn btn-primary" href="{{ link.url }}">{{ link.label }}</a>
             {% endfor %}
-            {% if update %}<a class="btn btn-quiet" href="./update/">Edit</a>{% endif %}
-            {% if delete %}<a class="btn btn-quiet btn-quiet-danger" href="./delete/">Delete</a>{% endif %}
+            {% if update %}<a class="btn btn-quiet" href="./update/">{% translate 'Edit' %}</a>{% endif %}
+            {% if delete %}<a class="btn btn-quiet btn-quiet-danger" href="./delete/">{% translate 'Delete' %}</a>{% endif %}
         </div>
     </div>
     <div data-detail-url="{{ url }}" data-login="{% url 'login' %}" aria-live="polite" aria-busy="true">
-        <p class="muted">Loading…</p>
+        <p class="muted">{% translate 'Loading…' %}</p>
     </div>
 {% endblock %}
 {% block scripts %}

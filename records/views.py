@@ -4,6 +4,7 @@ from django.forms import Form
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext, gettext_lazy as _
 from django.views.generic import ListView, FormView, DetailView
 
 from base.views.generic import RestDetailView
@@ -45,7 +46,7 @@ class DnsRecordListView(ListView):
 
 @method_decorator(login_required, name='dispatch')
 class DnsRecordCreateView(SuccessMessageMixin, FormView):
-    success_message = 'The %(type)s record was created.'
+    success_message = _('The %(type)s record was created.')
     template_name = 'records/dns_record_create.html'
     form_class = DnsRecordForm
 
@@ -74,7 +75,7 @@ class DnsRecordCreateView(SuccessMessageMixin, FormView):
         try:
             Record.create_dns_record(provider, self.subdomain, **form.cleaned_data)
         except DnsRecordBadRequestError:
-            form.add_error('name', f'The name must end with {self.subdomain.name}.')
+            form.add_error('name', gettext('The name must end with %(name)s.') % {'name': self.subdomain.name})
             return self.form_invalid(form)
         return super(DnsRecordCreateView, self).form_valid(form)
 
@@ -84,7 +85,7 @@ class DnsRecordCreateView(SuccessMessageMixin, FormView):
 
 @method_decorator(login_required, name='dispatch')
 class DnsRecordDetailView(RestDetailView):
-    title = 'DNS Record detail'
+    title = _('DNS Record detail')
 
     def get_url(self) -> str:
         subdomain_id = self.kwargs['subdomain_id']
@@ -94,7 +95,7 @@ class DnsRecordDetailView(RestDetailView):
 
 @method_decorator(login_required, name='dispatch')
 class DnsRecordUpdateView(SuccessMessageMixin, FormView):
-    success_message = 'The %(type)s record was saved.'
+    success_message = _('The %(type)s record was saved.')
     template_name = 'records/dns_record_update.html'
     form_class = DnsRecordForm
 
@@ -140,8 +141,8 @@ class DnsRecordUpdateView(SuccessMessageMixin, FormView):
         provider = get_dns_record_provider(self.subdomain.domain)
         try:
             Record.update_dns_record(provider, self.subdomain, self.record.id, **form.cleaned_data)
-        except DnsRecordBadRequestError as e:
-            form.add_error(None, str(e))
+        except DnsRecordBadRequestError:
+            form.add_error(None, _('The name, type, service and protocol can’t be changed.'))
             return self.form_invalid(form)
         return super(DnsRecordUpdateView, self).form_valid(form)
 
@@ -151,11 +152,11 @@ class DnsRecordUpdateView(SuccessMessageMixin, FormView):
 
 @method_decorator(login_required, name='dispatch')
 class DnsRecordDeleteView(SuccessMessageMixin, FormView):
-    success_message = 'The record was deleted.'
+    success_message = _('The record was deleted.')
     template_name = 'objects/object_confirm_delete.html'
     form_class = Form
     extra_context = {
-        'title': 'Delete a record',
+        'title': _('Delete a record'),
     }
 
     def __init__(self, **kwargs):
@@ -211,7 +212,7 @@ class ZoneExportView(DetailView):
 
 @method_decorator(login_required, name='dispatch')
 class ZoneImportView(SuccessMessageMixin, FormView):
-    success_message = 'The zone was imported.'
+    success_message = _('The zone was imported.')
     template_name = 'objects/object_form.html'
     form_class = ZoneImportForm
 
@@ -227,8 +228,8 @@ class ZoneImportView(SuccessMessageMixin, FormView):
         context = super(ZoneImportView, self).get_context_data(**kwargs)
         context.update({
             'subdomain': self.subdomain,
-            'title': f'Import zone {self.subdomain}',
-            'submit': 'Import zone',
+            'title': gettext('Import zone %(subdomain)s') % {'subdomain': self.subdomain},
+            'submit': _('Import zone'),
         })
         return context
 

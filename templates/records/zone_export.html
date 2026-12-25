@@ -1,13 +1,14 @@
 {% extends 'common/base.html' %}
-{% block title %}Export zone{% endblock %}
+{% load i18n %}
+{% block title %}{% translate 'Export zone' %}{% endblock %}
 {% block content %}
-    <a class="back" href="{% url 'dns_records:list' subdomain.uuid %}">← DNS records</a>
+    <a class="back" href="{% url 'dns_records:list' subdomain.uuid %}">← {% translate 'DNS records' %}</a>
     <div class="page-head">
         <div>
-            <h1>Export zone</h1>
+            <h1>{% translate 'Export zone' %}</h1>
             <p>{{ subdomain }}</p>
         </div>
-        <button class="btn btn-primary" type="button" data-copy-from="#zone">Copy</button>
+        <button class="btn btn-primary" type="button" data-copy-from="#zone">{% translate 'Copy' %}</button>
     </div>
     <pre class="code-block" id="zone">{{ zone }}</pre>
 {% endblock %}

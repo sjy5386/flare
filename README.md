@@ -67,6 +67,21 @@ sh deploy.sh
 python manage.py migrate
 ```
 
+### Compile translations
+
+The site is available in English and Korean. Install [gettext](https://www.gnu.org/software/gettext/), then compile the
+translations. Deployment does this for you.
+
+```shell
+python manage.py compilemessages -i venv -i build
+```
+
+After changing any text, update `locale/ko/LC_MESSAGES/django.po` and compile again.
+
+```shell
+python manage.py makemessages -l ko --no-location --no-wrap -i venv -i build -i dynamic_dns_client
+```
+
 ### Create superuser
 
 ```shell

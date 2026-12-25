@@ -1,20 +1,20 @@
 {% extends 'common/base.html' %}
-{% load django_bootstrap5 %}
-{% block title %}Unregister{% endblock %}
+{% load django_bootstrap5 i18n %}
+{% block title %}{% translate 'Unregister' %}{% endblock %}
 {% block content %}
     <div class="form-page">
         <div class="page-head">
             <div>
-                <h1>Unregister</h1>
-                <p>This deactivates your account and you won’t be able to log in. Enter your password to confirm.</p>
+                <h1>{% translate 'Unregister' %}</h1>
+                <p>{% translate 'This deactivates your account and you won’t be able to log in. Enter your password to confirm.' %}</p>
             </div>
         </div>
         <form method="post">
             {% csrf_token %}
             {% bootstrap_form form %}
             <div class="actions mt-4">
-                <button class="btn btn-danger" type="submit">Unregister</button>
-                <a class="btn btn-quiet" href="{% url 'profile' %}">Cancel</a>
+                <button class="btn btn-danger" type="submit">{% translate 'Unregister' %}</button>
+                <a class="btn btn-quiet" href="{% url 'profile' %}">{% translate 'Cancel' %}</a>
             </div>
         </form>
     </div>

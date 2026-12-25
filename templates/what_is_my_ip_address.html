@@ -1,23 +1,24 @@
 {% extends 'common/base.html' %}
-{% block title %}What is my IP address?{% endblock %}
+{% load i18n %}
+{% block title %}{% translate 'What is my IP address?' %}{% endblock %}
 {% block content %}
     <div class="page-head">
         <div>
-            <h1 class="fs-5">What is my IP address?</h1>
+            <h1 class="fs-5">{% translate 'What is my IP address?' %}</h1>
             <div class="ip-address">{{ remote_ip_address }}</div>
         </div>
         <div class="actions">
-            <button class="btn btn-primary" type="button" data-copy="{{ remote_ip_address }}">Copy</button>
+            <button class="btn btn-primary" type="button" data-copy="{{ remote_ip_address }}">{% translate 'Copy' %}</button>
             <a class="btn btn-quiet" href="https://iplookup.flagfox.net/?ip={{ remote_ip_address }}" target="_blank"
-               rel="noopener">Look up</a>
-            <a class="btn btn-quiet" href="https://speed.cloudflare.com" target="_blank" rel="noopener">Speed test</a>
+               rel="noopener">{% translate 'Look up' %}</a>
+            <a class="btn btn-quiet" href="https://speed.cloudflare.com" target="_blank" rel="noopener">{% translate 'Speed test' %}</a>
         </div>
     </div>
     {% if info %}
         <dl class="facts">
             {% for k, v in info.items %}
                 {% if v and k != 'ip_address' %}
-                    <dt>{% if k == 'isp' %}ISP{% else %}{{ k|capfirst }}{% endif %}</dt>
+                    <dt>{% if k == 'isp' %}ISP{% elif k == 'continent' %}{% translate 'Continent' %}{% elif k == 'country' %}{% translate 'Country' %}{% elif k == 'region' %}{% translate 'Region' %}{% elif k == 'city' %}{% translate 'City' %}{% else %}{{ k|capfirst }}{% endif %}</dt>
                     <dd>{{ v }}</dd>
                 {% endif %}
             {% endfor %}

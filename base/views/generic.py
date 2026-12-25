@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
 
@@ -25,7 +26,7 @@ class RestListView(RestView):
     create: bool = True
     detail: bool = True
     description: str = ''
-    empty: str = 'Nothing here yet.'
+    empty: str = _('Nothing here yet.')
     columns: tuple[str, ...] = ()  # API fields to show; all of them if empty
 
     def get_context_data(self, **kwargs):

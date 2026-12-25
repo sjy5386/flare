@@ -1,5 +1,6 @@
+{% load i18n %}
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
     <title>{{ title }}</title>
@@ -32,6 +33,6 @@
         <p>{{ line }}</p>
     {% endfor %}
 </main>
-<footer>Powered by <a href="https://{{ site_domain_name }}">{{ site_name }}</a></footer>
+<footer>{% blocktranslate trimmed %}Powered by <a href="https://{{ site_domain_name }}">{{ site_name }}</a>{% endblocktranslate %}</footer>
 </body>
 </html>

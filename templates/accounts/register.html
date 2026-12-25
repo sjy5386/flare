@@ -1,16 +1,16 @@
 {% extends 'common/base.html' %}
-{% load django_bootstrap5 %}
-{% block title %}Register{% endblock %}
+{% load django_bootstrap5 i18n %}
+{% block title %}{% translate 'Register' %}{% endblock %}
 {% block content %}
     <div class="auth-page">
-        <h1>Register</h1>
+        <h1>{% translate 'Register' %}</h1>
         <form method="post">
             {% csrf_token %}
             {% bootstrap_form form %}
-            <button class="btn btn-primary" type="submit">Register</button>
+            <button class="btn btn-primary" type="submit">{% translate 'Register' %}</button>
         </form>
         <div class="auth-links">
-            <span>Already registered? <a href="{% url 'login' %}">Log in</a></span>
+            <span>{% translate 'Already registered?' %} <a href="{% url 'login' %}">{% translate 'Log in' %}</a></span>
         </div>
     </div>
 {% endblock %}

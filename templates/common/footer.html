@@ -1,6 +1,19 @@
+{% load i18n %}
 <span>{{ site_name }}</span>
-<a href="{% url 'subdomains:whois' %}">WHOIS lookup</a>
-<a href="{% url 'reports:create' %}">Report abuse</a>
+<a href="{% url 'subdomains:whois' %}">{% translate 'WHOIS lookup' %}</a>
+<a href="{% url 'reports:create' %}">{% translate 'Report abuse' %}</a>
 {% if user.is_staff %}
-    <a href="{% url 'admin:index' %}">Admin</a>
+    <a href="{% url 'admin:index' %}">{% translate 'Admin' %}</a>
 {% endif %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as LANGUAGES %}
+<form class="language" method="post" action="{% url 'set_language' %}" aria-label="{% translate 'Language' %}">
+    {% csrf_token %}
+    {# The log-out page only accepts POST, so it can't be reloaded in another language. #}
+    <input type="hidden" name="next"
+           value="{% if request.resolver_match.url_name == 'logout' %}/{% else %}{{ request.get_full_path }}{% endif %}">
+    {% for code, name in LANGUAGES %}
+        <button type="submit" name="language" value="{{ code }}" lang="{{ code }}"
+                {% if code == LANGUAGE_CODE %}aria-current="true"{% endif %}>{{ code|language_name_local }}</button>
+    {% endfor %}
+</form>

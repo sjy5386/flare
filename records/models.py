@@ -4,6 +4,7 @@ from typing import Any
 import uuid
 from django.core.cache import cache
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from domains.models import Domain
 from subdomains.models import Subdomain
@@ -13,13 +14,13 @@ from .providers.base import BaseDnsRecordProvider
 
 class Record(models.Model):
     class RecordType(models.TextChoices):
-        A = 'A', 'A - a host address',
-        NS = 'NS', 'NS - an authoritative name server',
-        CNAME = 'CNAME', 'CNAME - the canonical name for an alias',
-        MX = 'MX', 'MX - mail exchange',
-        TXT = 'TXT', 'TXT - text strings',
-        AAAA = 'AAAA', 'AAAA - IP6 Address',
-        SRV = 'SRV', 'SRV - Server Selection'
+        A = 'A', _('A - a host address'),
+        NS = 'NS', _('NS - an authoritative name server'),
+        CNAME = 'CNAME', _('CNAME - the canonical name for an alias'),
+        MX = 'MX', _('MX - mail exchange'),
+        TXT = 'TXT', _('TXT - text strings'),
+        AAAA = 'AAAA', _('AAAA - IP6 Address'),
+        SRV = 'SRV', _('SRV - Server Selection')
 
     uuid = models.UUIDField(primary_key=False, unique=True, default=uuid.uuid4, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -30,18 +31,18 @@ class Record(models.Model):
     subdomain_name = models.CharField(max_length=63)
     domain = models.ForeignKey(Domain, on_delete=models.RESTRICT)
 
-    name = models.CharField('Name', max_length=63)
-    ttl = models.IntegerField('TTL', default=3600)
-    type = models.CharField('Type', max_length=10, choices=RecordType.choices)
+    name = models.CharField(_('Name'), max_length=63)
+    ttl = models.IntegerField(_('TTL'), default=3600)
+    type = models.CharField(_('Type'), max_length=10, choices=RecordType.choices)
 
-    service = models.CharField('Service', max_length=63, null=True, help_text='Required for SRV record.')
-    protocol = models.CharField('Protocol', max_length=63, null=True, help_text='Required for SRV record.')
+    service = models.CharField(_('Service'), max_length=63, null=True, help_text=_('Required for SRV record.'))
+    protocol = models.CharField(_('Protocol'), max_length=63, null=True, help_text=_('Required for SRV record.'))
 
-    priority = models.IntegerField('Priority', null=True, help_text='Required for MX and SRV records.')
-    weight = models.IntegerField('Weight', null=True, help_text='Required for SRV record.')
-    port = models.IntegerField('Port', null=True, help_text='Required for SRV record.')
+    priority = models.IntegerField(_('Priority'), null=True, help_text=_('Required for MX and SRV records.'))
+    weight = models.IntegerField(_('Weight'), null=True, help_text=_('Required for SRV record.'))
+    port = models.IntegerField(_('Port'), null=True, help_text=_('Required for SRV record.'))
 
-    target = models.CharField('Target', max_length=255)
+    target = models.CharField(_('Target'), max_length=255)
 
     @property
     def full_name(self) -> str:

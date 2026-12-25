@@ -1,19 +1,20 @@
 {% extends 'common/base.html' %}
-{% block title %}{% if user.is_authenticated %}Dashboard{% else %}Free subdomains and short URLs{% endif %}{% endblock %}
+{% load i18n %}
+{% block title %}{% if user.is_authenticated %}{% translate 'Dashboard' %}{% else %}{% translate 'Free subdomains and short URLs' %}{% endif %}{% endblock %}
 {% block hero %}
     {% if not user.is_authenticated %}
         <section class="hero mb-5">
             <div class="container">
                 <div class="hero-copy">
-                    <h1>Free subdomains and short URLs</h1>
-                    <p>Pick a name, point it at your server, and manage its DNS records here.</p>
+                    <h1>{% translate 'Free subdomains and short URLs' %}</h1>
+                    <p>{% translate 'Pick a name, point it at your server, and manage its DNS records here.' %}</p>
                     <form class="inline-form" method="get" action="{% url 'subdomains:search' %}">
-                        <input class="form-control" name="q" maxlength="63" required placeholder="yourname"
-                               aria-label="Subdomain name" autocapitalize="none" autocomplete="off" spellcheck="false">
-                        <button class="btn" type="submit">Search</button>
+                        <input class="form-control" name="q" maxlength="63" required placeholder="{% translate 'yourname' %}"
+                               aria-label="{% translate 'Subdomain name' %}" autocapitalize="none" autocomplete="off" spellcheck="false">
+                        <button class="btn" type="submit">{% translate 'Search' %}</button>
                     </form>
                     {% if domains %}
-                        <p class="hero-domains">Available on {{ domains|join:', ' }}</p>
+                        <p class="hero-domains">{% blocktranslate trimmed with domain_list=domains|join:', ' %}Available on {{ domain_list }}{% endblocktranslate %}</p>
                     {% endif %}
                 </div>
                 <svg class="hero-art" viewBox="0 0 440 400" aria-hidden="true">
@@ -42,50 +43,50 @@
 {% block content %}
     {% if user.is_authenticated %}
         <div class="page-head">
-            <h1>Dashboard</h1>
-            <a class="btn btn-primary" href="{% url 'subdomains:search' %}">Find a subdomain</a>
+            <h1>{% translate 'Dashboard' %}</h1>
+            <a class="btn btn-primary" href="{% url 'subdomains:search' %}">{% translate 'Find a subdomain' %}</a>
         </div>
         <div class="counts">
-            <a href="{% url 'subdomains:list' %}"><strong>{{ subdomain_count }}</strong>subdomain{{ subdomain_count|pluralize }}</a>
-            <a href="{% url 'short_urls:list' %}"><strong>{{ short_url_count }}</strong>short URL{{ short_url_count|pluralize }}</a>
-            <a href="{% url 'contacts:list' %}"><strong>{{ contact_count }}</strong>contact{{ contact_count|pluralize }}</a>
+            <a href="{% url 'subdomains:list' %}">{% blocktranslate trimmed count n=subdomain_count %}<strong>{{ n }}</strong>subdomain{% plural %}<strong>{{ n }}</strong>subdomains{% endblocktranslate %}</a>
+            <a href="{% url 'short_urls:list' %}">{% blocktranslate trimmed count n=short_url_count %}<strong>{{ n }}</strong>short URL{% plural %}<strong>{{ n }}</strong>short URLs{% endblocktranslate %}</a>
+            <a href="{% url 'contacts:list' %}">{% blocktranslate trimmed count n=contact_count %}<strong>{{ n }}</strong>contact{% plural %}<strong>{{ n }}</strong>contacts{% endblocktranslate %}</a>
         </div>
         {% if subdomains %}
             <section class="mb-5">
-                <h2>Expiring first</h2>
+                <h2>{% translate 'Expiring first' %}</h2>
                 {% include 'subdomains/_table.html' %}
             </section>
         {% endif %}
     {% endif %}
     <div class="split">
         <section>
-            <h2>Shorten a URL</h2>
-            <p>Turn a long link into a short one with a QR code.{% if not user.is_authenticated %} You’ll need to log
-                in.{% endif %}</p>
+            <h2>{% translate 'Shorten a URL' %}</h2>
+            <p>{% translate 'Turn a long link into a short one with a QR code.' %}
+                {% if not user.is_authenticated %}{% translate 'You’ll need to log in.' %}{% endif %}</p>
             <form class="inline-form" method="get" action="{% url 'short_urls:create' %}">
                 <input class="form-control" type="url" name="long_url" maxlength="2047" required
-                       placeholder="https://example.com/long-link" aria-label="Long URL">
-                <button class="btn btn-primary" type="submit">Shorten</button>
+                       placeholder="https://example.com/long-link" aria-label="{% translate 'Long URL' %}">
+                <button class="btn btn-primary" type="submit">{% translate 'Shorten' %}</button>
             </form>
         </section>
         {% if user.is_authenticated %}
             <section>
-                <h2>Check a name</h2>
-                <p>See which domains still have the subdomain you want.</p>
+                <h2>{% translate 'Check a name' %}</h2>
+                <p>{% translate 'See which domains still have the subdomain you want.' %}</p>
                 <form class="inline-form" method="get" action="{% url 'subdomains:search' %}">
-                    <input class="form-control" name="q" maxlength="63" required placeholder="yourname"
-                           aria-label="Subdomain name" autocapitalize="none" autocomplete="off" spellcheck="false">
-                    <button class="btn btn-primary" type="submit">Search</button>
+                    <input class="form-control" name="q" maxlength="63" required placeholder="{% translate 'yourname' %}"
+                           aria-label="{% translate 'Subdomain name' %}" autocapitalize="none" autocomplete="off" spellcheck="false">
+                    <button class="btn btn-primary" type="submit">{% translate 'Search' %}</button>
                 </form>
             </section>
         {% else %}
             <section>
-                <h2>Set up a subdomain</h2>
+                <h2>{% translate 'Set up a subdomain' %}</h2>
                 <ol class="steps">
-                    <li>Search for an available name.</li>
-                    <li><a href="{% url 'register' %}">Register</a> and add a contact.</li>
-                    <li>Create the subdomain.</li>
-                    <li>Add DNS records to point it at your site.</li>
+                    <li>{% translate 'Search for an available name.' %}</li>
+                    <li>{% url 'register' as register_url %}{% blocktranslate trimmed %}<a href="{{ register_url }}">Register</a> and add a contact.{% endblocktranslate %}</li>
+                    <li>{% translate 'Create the subdomain.' %}</li>
+                    <li>{% translate 'Add DNS records to point it at your site.' %}</li>
                 </ol>
             </section>
         {% endif %}

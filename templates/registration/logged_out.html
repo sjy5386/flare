@@ -1,8 +1,9 @@
 {% extends "common/base.html" %}
-{% block title %}Logged out{% endblock %}
+{% load i18n %}
+{% block title %}{% translate 'Logged out' %}{% endblock %}
 {% block content %}
     <div class="auth-page">
-        <h1>You’re logged out</h1>
-        <a class="btn btn-primary" href="{% url 'login' %}">Log in again</a>
+        <h1>{% translate 'You’re logged out' %}</h1>
+        <a class="btn btn-primary" href="{% url 'login' %}">{% translate 'Log in again' %}</a>
     </div>
 {% endblock %}

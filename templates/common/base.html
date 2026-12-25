@@ -1,6 +1,7 @@
-{% load django_bootstrap5 static %}
-<!DOCTYPE html>
-<html lang="en">
+{% load i18n %}
+{% load django_bootstrap5 i18n static %}
+{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}{% if title %}{{ title }}{% endif %}{% endblock %} | {{ site_name }}</title>
@@ -10,8 +11,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://{{ site_domain_name }}">
     <meta name="keywords" content="Subdomains, Short URLs">
-    <meta name="description" property="og:description" content="Free subdomains and short URLs.">
-    <meta property="og:locale" content="en_US">
+    <meta name="description" property="og:description" content="{% translate 'Free subdomains and short URLs' %}">
+    <meta property="og:locale" content="{% if LANGUAGE_CODE == 'ko-kr' %}ko_KR{% else %}en_US{% endif %}">
     <meta property="og:site_name" content="{{ site_name }}">
     <script>
         (() => {
@@ -26,7 +27,7 @@
     <link rel="stylesheet" href="{% static 'flare/flare.css' %}">
 </head>
 <body>
-<a class="visually-hidden-focusable" href="#content">Skip to content</a>
+<a class="visually-hidden-focusable" href="#content">{% translate 'Skip to content' %}</a>
 <header class="site-header">
     <div class="container">
         {% include "common/header.html" %}
@@ -45,6 +46,7 @@
         {% include "common/footer.html" %}
     </div>
 </footer>
+{{ js_strings|json_script:'js-strings' }}
 {% block scripts %}{% endblock %}
 <script src="{% static 'flare/flare.js' %}"></script>
 </body>

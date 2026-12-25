@@ -1,32 +1,31 @@
 {% extends 'common/base.html' %}
-{% load django_bootstrap5 %}
-{% block title %}Log in{% endblock %}
+{% load django_bootstrap5 i18n %}
+{% block title %}{% translate 'Log in' %}{% endblock %}
 {% block content %}
     <div class="auth-page">
-        <h1>Log in</h1>
+        <h1>{% translate 'Log in' %}</h1>
         {% if next %}
             {% if user.is_authenticated %}
-                <div class="alert alert-warning">Your account doesn’t have access to this page. Log in with an account
-                    that does.</div>
+                <div class="alert alert-warning">{% translate 'Your account doesn’t have access to this page. Log in with an account that does.' %}</div>
             {% else %}
-                <div class="alert alert-info">Log in to see this page.</div>
+                <div class="alert alert-info">{% translate 'Log in to see this page.' %}</div>
             {% endif %}
         {% endif %}
         <form method="post" action="{% url 'login' %}">
             {% csrf_token %}
             {% bootstrap_form form %}
             <input type="hidden" name="next" value="{{ next }}">
-            <button class="btn btn-primary" type="submit">Log in</button>
+            <button class="btn btn-primary" type="submit">{% translate 'Log in' %}</button>
         </form>
-        <div class="divider">or</div>
+        <div class="divider">{% translate 'or' %}</div>
         <form method="post" action="{% url 'social:begin' 'github' %}">
             {% csrf_token %}
             <input type="hidden" name="next" value="{{ next }}">
-            <button class="btn btn-quiet" type="submit">Log in with GitHub</button>
+            <button class="btn btn-quiet" type="submit">{% translate 'Log in with GitHub' %}</button>
         </form>
         <div class="auth-links">
-            <a href="{% url 'register' %}">Register</a>
-            <a href="{% url 'password_reset' %}">Lost password?</a>
+            <a href="{% url 'register' %}">{% translate 'Register' %}</a>
+            <a href="{% url 'password_reset' %}">{% translate 'Lost password?' %}</a>
         </div>
     </div>
 {% endblock %}
